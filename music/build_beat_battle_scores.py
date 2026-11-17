@@ -497,7 +497,152 @@ def tyrants_tempo():
                 ["toll", "march", "decree", "vise", "defiance", "turn"])
 
 
-SONGS = {"boarding_cadence": boarding_cadence, "riggings_ablaze": riggings_ablaze, "tyrants_tempo": tyrants_tempo}
+# ---- Song four: Cassian's Reckoning. C minor, 160 BPM 3s beat sequences for Vane vs Cassian in the Lift-Core Chamber. ----
+
+def cassians_reckoning():
+    voices = {
+        "trumpets": voice("orch_trumpets", 1.5, 0.1),
+        "horns": voice("orch_horns", 1.1, -0.3),
+        "bones": voice("orch_trombones", 1.1, 0.24),
+        "tuba": voice("orch_tuba", 0.88, -0.04),
+        "violins": voice("orch_violins", 1.95, -0.16),
+        "spiccato": voice("orch_spiccato", 1.28, 0.3),
+        "celli": voice("orch_celli", 0.88, -0.24),
+        "basses": voice("orch_basses", 0.85, 0.0),
+        "strings": voice("orch_strings", 0.92, 0.0),
+        "choir": voice("orch_choir", 1.15, 0.0),
+        "winds": voice("orch_winds", 0.82, 0.38),
+        "bells": voice("bell", 0.72, 0.42),
+        "timp": voice("timpani", 0.48, -0.08),
+        "perc": voice("drums", 0.66),
+        "war": voice("drums", 0.62),
+        "x_tremolo": voice("orch_tremolo", 1.9, -0.36, layer="danger"),
+        "x_bones": voice("orch_trombones", 0.85, 0.36, layer="danger"),
+        "x_war": voice("drums", 0.7, 0.15, layer="danger"),
+    }
+
+    ignition = section(2, "Cm | G7", {
+        "trumpets": "@0.95 C5+Eb5+G5:1! r:3 | B4+D5+F5:1! r:1 B4+D5+G5:1/2! B4+D5+G5:1/2 B4+D5+G5:1/2 B4+D5+G5:1/2",
+        "bones": "@0.95 C2+G2:1! r:3 | G2+D3:1! r:1 G2+B2+F3:1/2! G2+B2+F3:1/2 G2+B2+F3:1/2 G2+B2+F3:1/2",
+        "tuba": "@0.95 C1:4 | G1:4",
+        "choir": "@0.78 C4+Eb4+G4:4 | B3+D4+F4:4",
+        "strings": "@0.64 C3+Eb3+G3:4 | B2+D3+F3:4",
+        "bells": "@0.75 C6:2 r:2 | B5:2 r:2",
+        "timp": "@0.95 " + cycle_timp("Cm | G7"),
+        "perc": "@0.85 gong+bdrum:1! field_snare:1/2 field_snare:1/4 field_snare:1/4 bdrum:1 field_snare:1 | " + CYCLE["march"][1],
+        "war": "@0.85 " + cycle_war(2),
+    })
+
+    duel_chords = "Cm | Cm | Ab | G | Fm | Db | Dm7b5 | G7"
+    riff = ("C3:1/2! C3:1/4 C3:1/4 Eb3:1/2! G3:1/2 C4:1/2! B3:1/2 G3:1/2 Eb3:1/2 | "
+            "D3:1/2! C3:1/2 G2:1! r:1/2 G2:1/2 Ab2:1/2 B2:1/2 | "
+            "Ab2:1/2! Ab2:1/4 Ab2:1/4 C3:1/2! Eb3:1/2 Ab3:1/2! G3:1/2 Eb3:1/2 C3:1/2 | "
+            "D3:1/2! B2:1/2 G2:1! r:1/2 B2:1/2 D3:1/2 G3:1/2 | "
+            "F3:1/2! F3:1/4 F3:1/4 Ab3:1/2! C4:1/2 Ab3:1/2! G3:1/2 F3:1/2 Eb3:1/2 | "
+            "Db3:1/2! Db3:1/4 Db3:1/4 F3:1/2! Ab3:1/2 Db4:1/2! C4:1/2 Ab3:1/2 F3:1/2 | "
+            "D3:1! F3:1/2 Ab3:1/2 C4:1 Ab3:1 | B3:1/2! G3:1/2 D3:1/2 F3:1/2 G3:1! G2:1!")
+    bars = bars_of(duel_chords)
+    duel = section(8, duel_chords, {
+        "bones": "@0.95 " + riff,
+        "horns": "@0.8 " + octave(riff, 1),
+        "spiccato": "@0.7 " + join(gallop(bar) for bar in bars),
+        "celli": "@0.8 " + join(drive_332(bar, 36) for bar in bars),
+        "basses": "@0.8 " + join(drive_332(bar, 24) for bar in bars),
+        "tuba": "@0.75 " + join(held_bass(bar, 24) for bar in bars),
+        "choir": "@0.55 " + join(pad(bar, 55) for bar in bars),
+        "timp": "@0.9 " + cycle_timp(duel_chords),
+        "perc": "@0.68 " + cycle_drums(8, "march"),
+        "war": "@0.82 " + cycle_war(8),
+        **danger_parts(duel_chords),
+    })
+
+    def clash_section(big):
+        chords = "Cm | Ab | Db | G7 | Cm | Ab | Dm7b5 G7 | Cm G7"
+        bars = bars_of(chords)
+        melody = ("G4:1/2! C5:1/2 Eb5:1 G5:3/2! F5:1/2 | Eb5:2~ C5:1 Ab4:1 | "
+                  "F4:1/2! Ab4:1/2 Db5:1 F5:3/2! Eb5:1/2 | D5:2~ B4:1/2 D5:1/2 G5:1 | "
+                  "G5:1! Eb5:1/2 G5:1/2 C6:3/2! Bb5:1/2 | Ab5:2~ Eb5:1 C5:1 | "
+                  "F5:1 Ab5:1 G5:1 B5:1 | C6:3/2 B5:1/2 G5:2")
+        parts = {
+            "trumpets": "@0.98 " + melody,
+            "horns": "@0.82 Eb4:2 G4:2 | C4:2 Eb4:2 | Db4:2 F4:2 | B3:2 D4:2 | Eb4:2 G4:2 | C4:2 Eb4:2 | Ab3:2 B3:2 | G3:2 F4:2",
+            "bones": "@0.86 " + join(stabs_332(bar, 48) for bar in bars),
+            "winds": "@0.72 " + join(runs(bar, 72) for bar in bars),
+            "spiccato": "@0.7 " + join(runs(bar) for bar in bars),
+            "celli": "@0.82 " + join(drive_332(bar, 36) for bar in bars),
+            "basses": "@0.82 " + join(drive_332(bar, 24) for bar in bars),
+            "tuba": "@0.76 " + join(held_bass(bar, 24) for bar in bars),
+            "choir": "@0.68 " + join(pad(bar, 60) for bar in bars),
+            "strings": "@0.54 " + join(pad(bar) for bar in bars),
+            "timp": "@0.92 " + cycle_timp(chords),
+            "perc": "@0.72 " + cycle_drums(8),
+            "war": "@0.8 " + cycle_war(8),
+            **danger_parts(chords),
+        }
+        if big:
+            parts["violins"] = "@0.88 " + octave(melody, 1)
+            parts["bells"] = "@0.68 C6:1 r:3 | Ab5:1 r:3 | Db6:1 r:3 | B5:1 r:3 | C6:1 r:3 | Ab5:1 r:3 | F6:1 r:1 G6:1 r:1 | C6:1 r:3"
+        return section(8, chords, parts)
+
+    core_chords = "Fm | Fm | Db | C | Fm | Ab | Dm7b5 | G7"
+    bars = bars_of(core_chords)
+    core_quake = section(8, core_chords, {
+        "horns": "@0.92 F3:3/2! Ab3:1/2 C4:2 | C4:1 Bb3:1/2 Ab3:1/2 F3:2 | Db4:3/2! F4:1/2 Ab4:2 | G4:1 E4:1 C4:2 | "
+                 "F4:3/2! Ab4:1/2 C5:2~ | Eb5:1 C5:1/2 Ab4:1/2 Eb4:2 | Ab4:1 F4:1/2 Ab4:1/2 D5:2 | B3:1 D4:1 F4:1 G4:1",
+        "violins": "@0.62 r:4 | C6:1/2 Ab5:1/2 F5:1/2 C5:1/2 r:2 | r:4 | G5:1/2 E5:1/2 C5:1/2 G4:1/2 r:2 | "
+                   "r:4 | Eb6:1/2 C6:1/2 Ab5:1/2 Eb5:1/2 r:2 | r:4 | B5:1/2 G5:1/2 F5:1/2 D5:1/2 B4:1/2 D5:1/2 F5:1/2 G5:1/2",
+        "spiccato": "@0.66 " + join(gallop(bar) for bar in bars),
+        "celli": "@0.74 " + join(drive_332(bar, 36) for bar in bars),
+        "basses": "@0.76 " + join(held_bass(bar, 24) for bar in bars),
+        "choir": "@0.58 " + join(pad(bar, 55) for bar in bars),
+        "timp": "@0.82 " + cycle_timp(core_chords),
+        "perc": "@0.6 " + cycle_drums(8, "march"),
+        "war": "@0.72 " + cycle_war(8),
+        **danger_parts(core_chords, war=False),
+    })
+
+    oath_chords = "Eb | Bb/D | Cm | Ab | Fm | Bb | Eb Ab | G7"
+    bars = bars_of(oath_chords)
+    oath = section(8, oath_chords, {
+        "violins": "@0.94 Eb5:1! G5:1/2 Bb5:1/2 Eb6:2~ | D6:1 Bb5:1 F5:2 | G5:3/2 Ab5:1/2 G5:1 Eb5:1 | C5:3 Eb5:1 | "
+                   "F5:1! Ab5:1/2 C6:1/2 F6:2~ | D6:1 C6:1/2 Bb5:1/2 F5:2 | Bb5:1 G5:1 C6:1 Ab5:1 | B5:2~ D6:1 G5:1",
+        "horns": "@0.68 G3:2 Bb3:2 | F3:2 Bb3:2 | Eb3:2 G3:2 | Eb3:2 C4:2 | F3:2 Ab3:2 | F3:2 D4:2 | G3:2 Ab3:2 | G3:2 B3:2",
+        "strings": "@0.62 " + join(pad(bar) for bar in bars),
+        "choir": "@0.66 " + join(pad(bar, 60) for bar in bars),
+        "bells": "@0.55 G6:2 r:2 | F6:2 r:2 | G6:2 r:2 | Eb6:2 r:2 | F6:2 r:2 | F6:2 r:2 | G6:2 r:2 | B5:2 r:2",
+        "celli": "@0.66 " + join(held_bass(bar, 36) for bar in bars),
+        "basses": "@0.66 " + join(held_bass(bar, 24) for bar in bars),
+        "timp": "@0.65 " + cycle_timp(oath_chords),
+        "perc": "@0.58 " + cycle_drums(8, "lift"),
+        "war": "@0.66 " + cycle_war(8),
+        "x_tremolo": "@0.42 " + join(tremolo(bar) for bar in bars),
+    }, key="Eb major")
+
+    turn_chords = "Bb | Ab | G7 | G7"
+    bars = bars_of(turn_chords)
+    reckoning_turn = section(4, turn_chords, {
+        "trumpets": "@0.98 D5+F5+Bb5:1/2! r:1/2 D5+F5+Bb5:1/2! r:1/2 F5+Bb5+D6:2- | Eb5+Ab5+C6:1/2! r:1/2 Eb5+Ab5+C6:1/2! r:1/2 C5+Eb5+Ab5:2- | "
+                    "D5+G5+B5:1/2! r:1/2 D5+G5+B5:1/2! r:1/2 F5+G5+B5:1/2! r:1/2 F5+G5+B5:1/2! r:1/2 | D5+F5+B5:1! r:1 D5+G5+D6:2-",
+        "horns": "@0.88 Bb3+F4:4 | Ab3+Eb4:4 | G3+D4:4 | G3+F4:4",
+        "bones": "@0.95 Bb2:1! Bb2:1 D3:1 F3:1 | Ab2:1! Ab2:1 C3:1 Eb3:1 | G2:1! B2:1 D3:1 F3:1 | G3:1! F3:1/2 D3:1/2 B2:1 G2:1!",
+        "spiccato": "@0.74 " + join(runs(bar) for bar in bars),
+        "tuba": "@0.85 Bb1:4 | Ab1:4 | G1:4 | G1:4",
+        "basses": "@0.85 " + join(drive_332(bar, 24) for bar in bars),
+        "choir": "@0.7 F4+Bb4:4 | Eb4+Ab4:4 | D4+G4:4 | F4+G4:4",
+        "timp": "@0.95 " + cycle_timp(turn_chords),
+        "perc": "@0.76 " + cycle_drums(4),
+        "war": "@0.82 " + cycle_war(4),
+        **danger_parts(turn_chords, war=False),
+    })
+
+    return song("Cassian's Reckoning", "C minor", voices,
+                {"ignition": ignition, "duel": duel, "clash": clash_section(False),
+                 "clash_big": clash_section(True), "core_quake": core_quake,
+                 "oath": oath, "reckoning_turn": reckoning_turn},
+                ["ignition", "duel", "clash", "core_quake", "oath", {"section": "clash_big", "transpose": 2}, "reckoning_turn"])
+
+
+SONGS = {"boarding_cadence": boarding_cadence, "riggings_ablaze": riggings_ablaze, "tyrants_tempo": tyrants_tempo, "cassians_reckoning": cassians_reckoning}
 
 
 def main():
