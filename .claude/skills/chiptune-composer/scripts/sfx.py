@@ -625,6 +625,211 @@ def LevelUp():
     return wide(out, rng_for("levelup"), 11.0)
 
 
+# ---- Ship-specific dogfight weapons (Ransom_Skies_Unity_Project/docs/dogfight-weapons-plan.md) ----
+
+def crackle(n, rng, density, lower=1800.0, upper=9000.0):
+    """Sparse electric snaps: random clicks, filtered so they spit rather than tick."""
+    clicks = (rng.random(n) < density) * rng.standard_normal(n) * 3.0
+    return band(clicks, lower, upper)
+
+
+def circular_noise(n, rng, lower, upper):
+    """Noise filtered over the whole circular buffer, so a loop built from it joins up exactly (see EngineLoop)."""
+    spectrum = np.fft.rfft(rng.standard_normal(n))
+    freqs = np.fft.rfftfreq(n, 1.0 / SR)
+    spectrum[(freqs < lower) | (freqs > upper)] = 0.0
+    noise = np.fft.irfft(spectrum, n)
+    return noise / max(np.max(np.abs(noise)), 1e-9)
+
+
+@looping
+def GatlingLoop():
+    """A rotary gun held down: a fast rattle of rounds over a spinning-barrel whine, seamless while it fires."""
+    rng = rng_for("gatling")
+    seconds, rounds = 1.0, 10
+    t = clock(seconds)
+    n = len(t)
+    out = np.zeros(n)
+    shot_t = clock(seconds / rounds * 1.6)
+    for k in range(rounds):
+        crack = band(white(len(shot_t), rng), 700.0, 5200.0) * decay(shot_t, 0.022) * 2.2
+        thud = boom(shot_t, rng, 130.0 + rng.uniform(-8, 8), 0.035) * 0.9
+        clink = metal(shot_t, (2100.0, 3350.0), 0.02, 0.5)
+        shot = crack + thud + clink
+        # Placed around the circle, so the last round's tail runs into the first.
+        idx = (int(k * n / rounds) + np.arange(len(shot))) % n
+        np.add.at(out, idx, shot)
+    whine = sum(g * np.sin(TWO_PI * round(f * seconds) / seconds * t) for f, g in ((330.0, 0.12), (660.0, 0.06), (990.0, 0.03)))
+    hiss = circular_noise(n, rng, 2500.0, 7000.0) * 0.08
+    return wide(out + whine + hiss, rng, 6.0)
+
+
+@looping
+def SunbeamLoop():
+    """A held beam of sunlight: a bright, shimmering chord with a hiss of heat, seamless while it burns."""
+    rng = rng_for("sunbeam")
+    seconds = 2.0
+    t = clock(seconds)
+    shimmer = 0.75 + 0.25 * np.sin(TWO_PI * 12.0 * t)  # 24 whole cycles over the loop.
+    chord = sum(g * np.sin(TWO_PI * round(f * seconds) / seconds * t + rng.uniform(0, 6))
+                for f, g in ((220.0, 0.5), (330.0, 0.38), (440.0, 0.32), (661.0, 0.2), (880.0, 0.14), (1320.0, 0.08)))
+    heat = circular_noise(len(t), rng, 2000.0, 8000.0) * 0.22
+    left = chord * shimmer + heat
+    right = np.roll(chord, len(t) // 7) * shimmer + np.roll(heat, len(t) // 3)
+    return stereo(left, right)
+
+
+@effect
+def LightningOrb():
+    """A ball of lightning hurled from the coils: a rising electric buzz that spits sparks as it goes."""
+    rng = rng_for("orb")
+    t = clock(0.95)
+    buzz_freq = 90.0 + 70.0 * np.clip(t / 0.4, 0, 1)
+    buzz = np.sign(sweep(buzz_freq)) * 0.4 + sweep(buzz_freq * 2.01) * 0.3
+    zap = sweep(2600.0 * np.exp(-t / 0.08) + 300.0) * decay(t, 0.09) * 0.8
+    sparks = crackle(len(t), rng, 0.004) * swell(t, 0.25)
+    return wide(band(buzz, 80.0, 4000.0) * rise(t, 0.03) * decay(t, 0.38) + zap + sparks * 0.9, rng, 9.0)
+
+
+@effect
+def ShockZap():
+    """A ship caught by a lightning ball: a hard zap and a stuttering buzz as the current holds it."""
+    rng = rng_for("shockzap")
+    t = clock(0.75)
+    snap = high(white(len(t), rng), 2200.0) * decay(t, 0.02) * 2.2
+    drop = sweep(1900.0 * np.exp(-t / 0.05) + 160.0) * decay(t, 0.12) * 0.9
+    stutter = (0.5 + 0.5 * np.sign(np.sin(TWO_PI * 17.0 * t))) * np.sign(sweep(np.full(len(t), 62.0))) * decay(t, 0.3) * 0.45
+    return wide(snap + drop + band(stutter, 60.0, 3500.0) + crackle(len(t), rng, 0.003) * decay(t, 0.35) * 0.8, rng, 6.0)
+
+
+@effect
+def PlasmaCharge():
+    """The Plasma Lance gathering itself: a climbing whine and a swelling hum, a second long, cut off at the top."""
+    rng = rng_for("plasmacharge")
+    t = clock(1.0)
+    climb = 160.0 + 1500.0 * (t / t[-1]) ** 1.7
+    whine = sum(sweep(climb * d) * g for d, g in ((1.0, 0.45), (1.006, 0.35), (2.0, 0.18), (3.01, 0.08)))
+    tremolo = 0.65 + 0.35 * np.sin(TWO_PI * np.cumsum(4.0 + 22.0 * t) / SR)
+    hum = low(white(len(t), rng), 300.0) * 1.4
+    return wide((whine * tremolo + hum) * (0.15 + 0.85 * (t / t[-1]) ** 1.3), rng, 10.0)
+
+
+@effect
+def PlasmaLance():
+    """The lance firing: a deep blast, a searing tear of violet light, and a long roar falling away."""
+    rng = rng_for("plasmalance")
+    t = clock(1.5)
+    tear = high(white(len(t), rng), 1500.0) * decay(t, 0.05) * 1.8
+    roar = sum(sweep((900.0 * np.exp(-t / 0.35) + 110.0) * d) * g for d, g in ((1.0, 0.5), (1.012, 0.4), (0.5, 0.35)))
+    body = low(white(len(t), rng), 500.0) * decay(t, 0.4) * 2.2
+    return wide(tear + roar * rise(t, 0.01) * decay(t, 0.45) + body + boom(t, rng, 38.0, 0.45) * 1.4, rng, 12.0)
+
+
+@effect
+def StarlightBolt():
+    """The Starlight Cruiser's pulse: a deep electric whump, a falling buzz of current, and a crackle as the ring of
+    lightning flies off. Deep and heavy, not a laser chirp."""
+    rng = rng_for("starlight")
+    t = clock(0.6)
+    thump = boom(t, rng, 52.0, 0.15) * 1.6
+    fall = 540.0 * np.exp(-t / 0.07) + 82.0
+    current = sweep(fall) * 0.6 + np.sign(sweep(fall * 1.004)) * 0.35 + sweep(fall * 0.5) * 0.4
+    current = band(current, 50.0, 1800.0) * rise(t, 0.004) * decay(t, 0.17) * 1.15
+    crack = band(white(len(t), rng), 1200.0, 4500.0) * decay(t, 0.01) * 0.7
+    sparks = crackle(len(t), rng, 0.003, 900.0, 4000.0) * decay(t, 0.22, 0.03) * 0.3
+    return wide(thump + current + crack + sparks, rng, 7.0)
+
+
+@effect
+def FireballLaunch():
+    """A deck mortar lobbing a fireball: a deep thump and a roaring whoosh of flame."""
+    rng = rng_for("fireballlaunch")
+    t = clock(0.8)
+    thump = boom(t, rng, 70.0, 0.16) * 1.4
+    whoosh = low(white(len(t), rng), 1400.0) * swell(t, 0.12) * 1.5
+    flame = crackle(len(t), rng, 0.003, 600.0, 4000.0) * swell(t, 0.2) * 0.8
+    return wide(thump + whoosh + flame, rng, 8.0)
+
+
+@effect
+def FireballImpact():
+    """A fireball bursting on a hull: a blast and a crackling tail of fire."""
+    rng = rng_for("fireballimpact")
+    t = clock(1.2)
+    blast = low(white(len(t), rng), 900.0) * decay(t, 0.18) * 2.4
+    fire = crackle(len(t), rng, 0.004, 500.0, 5000.0) * decay(t, 0.5, 0.05) * 1.1
+    return wide(blast + fire + boom(t, rng, 52.0, 0.3) * 1.3, rng, 10.0)
+
+
+@effect
+def PlatingCrack():
+    """A fireball wrenching a steel plate loose: a ringing clang with a tearing crack under it."""
+    rng = rng_for("platingcrack")
+    t = clock(0.6)
+    clang = metal(t, (410.0, 1130.0, 1710.0, 2630.0), 0.22, 1.6)
+    crack = band(white(len(t), rng), 900.0, 6000.0) * decay(t, 0.04) * 1.4
+    return wide(clang + crack + boom(t, rng, 95.0, 0.08) * 0.7, rng, 6.0)
+
+
+@effect
+def PlatingShatter():
+    """The last of a ship's steel plating giving way: metal ripping, plates ringing as they fly, and a heavy blast."""
+    rng = rng_for("platingshatter")
+    t = clock(2.0)
+    out = low(white(len(t), rng), 700.0) * decay(t, 0.3) * 2.0 + boom(t, rng, 42.0, 0.5) * 1.5
+    rip = band(white(len(t), rng), 600.0, 5000.0) * swell(t, 0.06) * decay(t, 0.25) * 1.6
+    out += rip
+    for k in range(9):
+        start = 0.05 + k * 0.14 + rng.uniform(0, 0.08)
+        tail = t[: len(t) - int(start * SR)]
+        base = rng.uniform(350.0, 900.0)
+        at(out, start, metal(tail, (base, base * 2.76, base * 4.1), 0.18, 1.1), 0.9 - 0.07 * k)
+    return wide(out, rng, 14.0)
+
+
+@effect
+def TurretVolley():
+    """One of Tartarus Aloft's turrets firing: a crisp, heavy report with the clunk of the turret ring."""
+    rng = rng_for("turret")
+    t = clock(0.65)
+    report = band(white(len(t), rng), 250.0, 3200.0) * decay(t, 0.1) * 1.8
+    clunk = metal(t, (240.0, 610.0), 0.06, 0.6) + band(white(len(t), rng), 100.0, 600.0) * decay(t, 0.03) * 0.8
+    return wide(report + clunk + boom(t, rng, 78.0, 0.2) * 1.3, rng, 7.0)
+
+
+@effect
+def WaterCannon():
+    """The Tidebreaker's water cannons: a strong wave blast. A deep surge thumps out, a wall of water roars up and
+    crashes, and foaming white water hisses away after it."""
+    rng = rng_for("watercannon")
+    t = clock(1.5)
+    surge = boom(t, rng, 46.0, 0.3) * 1.7
+    mass = band(white(len(t), rng), 70.0, 420.0) * rise(t, 0.02) * decay(t, 0.45) * 2.6
+    crash = band(white(len(t), rng), 260.0, 2600.0) * swell(t, 0.11) * 1.9
+    foam = band(white(len(t), rng), 1800.0, 8000.0) * swell(t, 0.22) * 0.85
+    # The wave's roar opens up as it breaks: a lowpass sweeping from dull to bright and back down.
+    roar = white(len(t), rng)
+    opening = low(roar, 500.0) * decay(t, 0.12) + low(roar, 1600.0) * swell(t, 0.16) * 0.9
+    mono = surge + mass + crash + foam + opening * 1.2
+    fade = np.clip((t[-1] - t) / 0.25, 0.0, 1.0)
+    return wide(mono * fade, rng, 12.0)
+
+
+@effect
+def WaterSplash():
+    """A water jet bursting against a hull: a slap of spray and droplets falling away."""
+    rng = rng_for("watersplash")
+    t = clock(0.8)
+    slap = low(white(len(t), rng), 2600.0) * rise(t, 0.004) * decay(t, 0.08) * 2.0
+    spray = band(white(len(t), rng), 2500.0, 8000.0) * decay(t, 0.25) * 0.7
+    drops = np.zeros(len(t))
+    for _ in range(10):
+        start = rng.uniform(0.08, 0.6)
+        tail = t[: len(t) - int(start * SR)]
+        at(drops, start, sweep(np.full(len(tail), rng.uniform(1400.0, 3200.0)) * (1.0 + 0.6 * np.exp(-tail / 0.01))) * decay(tail, 0.018), 0.35)
+    return wide(slap + spray + drops, rng, 8.0)
+
+
 def check(name, signal):
     """What a person would notice first: clipping, silence and clicks at either end."""
     problems = []
