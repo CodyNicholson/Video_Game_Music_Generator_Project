@@ -252,6 +252,57 @@ def WarHorn():
 
 
 @effect
+def HornBlast():
+    """The Sky Nautilus's HORN: a colossal shell-horn blast. A pressure wave thumps out first, then two deep brassy
+    reeds a fifth apart bellow over a rumble of moving air, swelling and wavering before they die away."""
+    rng = rng_for("hornblast")
+    t = clock(1.9)
+    env = rise(t, 0.06) * (0.75 + 0.25 * np.exp(-t / 0.25)) * np.clip((t[-1] - t) / 0.6, 0, 1)
+    bend = 2.0 ** ((-120.0 * np.exp(-t / 0.08) + 12.0 * np.sin(TWO_PI * 5.2 * t) * rise(t - 0.4, 0.4)) / 1200.0)
+    low_reed = np.cumsum(58.0 * bend) / SR
+    high_reed = np.cumsum(87.0 * bend * 1.003) / SR
+    brass = sum(np.sin(TWO_PI * n * low_reed) / n ** 0.6 for n in range(1, 17))
+    brass += 0.7 * sum(np.sin(TWO_PI * n * high_reed) / n ** 0.7 for n in range(1, 13))
+    brass = synth._body_filter(brass, ((380.0, 10.0, 0.5), (900.0, 7.0, 0.35)), SR)
+    tone = low(brass, 2400.0) * env * 0.42
+    air = low(white(len(t), rng), 260.0) * env * 1.6
+    whoomp = boom(t, rng, 40.0, 0.35) * 1.6 + band(white(len(t), rng), 120.0, 1800.0) * decay(t, 0.12) * 1.2
+    fade = np.clip((t[-1] - t) / 0.2, 0.0, 1.0)
+    return wide((tone + air + whoomp) * fade, rng, 16.0)
+
+
+@effect
+def IceShatter():
+    """A chunk of ice bursting on a hull and freezing it: a hard crack, a spray of glassy tinkles, and a cold hiss."""
+    rng = rng_for("iceshatter")
+    t = clock(1.0)
+    crack = band(white(len(t), rng), 900.0, 7000.0) * decay(t, 0.025) * 2.2 + boom(t, rng, 120.0, 0.05) * 0.7
+    tinkles = np.zeros(len(t))
+    for _ in range(16):
+        start = rng.uniform(0.01, 0.55)
+        tail = t[: len(t) - int(start * SR)]
+        base = rng.uniform(2200.0, 5200.0)
+        at(tinkles, start, metal(tail, (base, base * 1.53, base * 2.31), rng.uniform(0.03, 0.08), 1.0), rng.uniform(0.15, 0.4))
+    hiss = band(white(len(t), rng), 3000.0, 9000.0) * swell(t, 0.08) * 0.35
+    fade = np.clip((t[-1] - t) / 0.15, 0.0, 1.0)
+    return wide((crack + tinkles + hiss) * fade, rng, 7.0)
+
+
+@effect
+def TrainWhistle():
+    """The Cloud-Train's torpedo leaving: a three-note steam whistle, breathy and bright, that bends up as the steam
+    builds and dies away with a hiss."""
+    rng = rng_for("trainwhistle")
+    t = clock(1.1)
+    env = rise(t, 0.05) * np.clip((t[-1] - t) / 0.35, 0, 1)
+    bend = 2.0 ** ((-60.0 * np.exp(-t / 0.12) + 6.0 * np.sin(TWO_PI * 6.0 * t)) / 1200.0)
+    chord = sum(g * np.sin(TWO_PI * np.cumsum(f * bend) / SR) for f, g in ((587.0, 0.5), (740.0, 0.42), (880.0, 0.36)))
+    breath = band(white(len(t), rng), 500.0, 2400.0) * 0.32
+    hiss = band(white(len(t), rng), 3000.0, 9000.0) * decay(t, 0.4, 0.6) * 0.25
+    return wide((chord + breath) * env + hiss * np.clip((t[-1] - t) / 0.1, 0, 1), rng, 9.0)
+
+
+@effect
 def DangerSting():
     """A falling brass hit for bad news, in place of the bright sting."""
     t = clock(1.4)
@@ -676,6 +727,52 @@ def SunbeamLoop():
     heat = circular_noise(len(t), rng, 2000.0, 8000.0) * 0.22
     left = chord * shimmer + heat
     right = np.roll(chord, len(t) // 7) * shimmer + np.roll(heat, len(t) // 3)
+    return stereo(left, right)
+
+
+@looping
+def FlameLoop():
+    """The Inferno Forge's flamethrower held down: a roaring gush of burning fuel over a low rumble, with crackles
+    spitting through it. Seamless while it pours."""
+    rng = rng_for("flame")
+    seconds = 1.5
+    t = clock(seconds)
+    n = len(t)
+    roar = circular_noise(n, rng, 180.0, 2600.0) * 0.55
+    hiss = circular_noise(n, rng, 2600.0, 7500.0) * 0.18
+    surge = 0.8 + 0.2 * np.sin(TWO_PI * round(5.0 * seconds) / seconds * t)
+    rumble = sum(g * np.sin(TWO_PI * round(f * seconds) / seconds * t + rng.uniform(0, 6)) for f, g in ((48.0, 0.35), (72.0, 0.2)))
+    crackle = np.zeros(n)
+    pop_t = clock(0.03)
+    for _ in range(26):
+        pop = band(white(len(pop_t), rng), 1500.0, 6000.0) * decay(pop_t, 0.006) * rng.uniform(0.4, 1.0)
+        idx = (int(rng.uniform(0, n)) + np.arange(len(pop))) % n
+        np.add.at(crackle, idx, pop)
+    left = (roar + hiss) * surge + rumble + crackle * 0.6
+    right = (np.roll(roar, n // 3) + np.roll(hiss, n // 5)) * surge + rumble + np.roll(crackle, n // 2) * 0.6
+    return stereo(left, right)
+
+
+@looping
+def LocustSwarm():
+    """The Golden Scarab's LOCUST swarm: a dozen wing-buzzes at slightly different pitches, each fluttering at its
+    own rate, over a dry rustle of wings. Seamless while the swarm is in the air."""
+    rng = rng_for("locust")
+    seconds = 2.0
+    t = clock(seconds)
+    buzz = np.zeros(len(t))
+    for _ in range(12):
+        # Whole-number cycle counts over the loop, for the pitch and the flutter alike, so every voice joins up.
+        f = round(rng.uniform(165.0, 270.0) * seconds) / seconds
+        flutter_rate = round(rng.uniform(9.0, 23.0) * seconds) / seconds
+        phase = TWO_PI * f * t + rng.uniform(0, 6)
+        reedy = sum(np.sin(n * phase) / n ** 1.1 for n in range(1, 9))
+        flutter = 0.55 + 0.45 * np.sin(TWO_PI * flutter_rate * t + rng.uniform(0, 6))
+        buzz += reedy * flutter * rng.uniform(0.5, 1.0)
+    buzz = band(buzz, 150.0, 3200.0) / 12.0
+    rustle = circular_noise(len(t), rng, 1800.0, 6500.0) * 0.18
+    left = buzz * 0.9 + rustle
+    right = np.roll(buzz, len(t) // 5) * 0.9 + np.roll(rustle, len(t) // 3)
     return stereo(left, right)
 
 
