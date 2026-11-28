@@ -1,0 +1,244 @@
+{
+  "title": "Skybreaker Strut",
+  "bpm": 160,
+  "meter": "4/4",
+  "key": "G minor",
+  "swing": 0,
+  "loop": true,
+  "loop_from": 1,
+  "voices": {
+    "chip": {
+      "instrument": "pulse_lead",
+      "gain": 0.92,
+      "pan": 0.14,
+      "echo": 0.15
+    },
+    "sax": {
+      "instrument": "sax",
+      "gain": 0.94,
+      "pan": -0.26
+    },
+    "lead": {
+      "instrument": "trumpet",
+      "gain": 1.0,
+      "pan": 0.12
+    },
+    "flute": {
+      "instrument": "flute",
+      "gain": 0.88,
+      "pan": 0.28,
+      "echo": 0.14
+    },
+    "bone": {
+      "instrument": "trombone",
+      "gain": 1.0,
+      "pan": -0.22
+    },
+    "section": {
+      "instrument": "trumpet_section",
+      "gain": 0.78,
+      "pan": 0.08
+    },
+    "ostinato": {
+      "instrument": "strings_ostinato",
+      "gain": 0.74,
+      "pan": 0.34
+    },
+    "pad": {
+      "instrument": "strings",
+      "gain": 0.65,
+      "pan": 0.0
+    },
+    "bass": {
+      "instrument": "bass",
+      "gain": 0.92,
+      "pan": 0.0
+    },
+    "arp": {
+      "instrument": "arp",
+      "gain": 0.42,
+      "pan": -0.38,
+      "arp": 0.25,
+      "echo": 0.2
+    },
+    "x_tremolo": {
+      "instrument": "orch_tremolo",
+      "gain": 1.8,
+      "pan": -0.36,
+      "layer": "danger"
+    },
+    "x_bones": {
+      "instrument": "orch_trombones",
+      "gain": 0.72,
+      "pan": 0.36,
+      "layer": "danger"
+    },
+    "x_war": {
+      "instrument": "drums",
+      "gain": 0.62,
+      "pan": 0.15,
+      "layer": "danger"
+    },
+    "perc": {
+      "instrument": "drums",
+      "gain": 1.05,
+      "pan": 0.0
+    },
+    "war": {
+      "instrument": "drums",
+      "gain": 0.85,
+      "pan": 0.0
+    },
+    "riser": {
+      "instrument": "drums",
+      "gain": 2.4,
+      "pan": 0.0
+    },
+    "timp": {
+      "instrument": "timpani",
+      "gain": 0.7,
+      "pan": -0.08
+    },
+    "hit": {
+      "instrument": "strings_stab",
+      "gain": 2.2,
+      "pan": -0.12
+    },
+    "hit_brass": {
+      "instrument": "trumpet_section",
+      "gain": 1.0,
+      "pan": 0.12
+    }
+  },
+  "sections": {
+    "strut_in": {
+      "bars": 2,
+      "chords": "Gm | D7",
+      "parts": {
+        "section": "@0.9 G4+Bb4+D5:1! r:3 | F#4+A4+C5:1! r:1 F#4+A4+D5:1/2! F#4+A4+D5:1/2 F#4+A4+D5:1/2 F#4+A4+D5:1/2",
+        "bone": "@0.88 G2:1! r:3 | D2:1! r:3",
+        "bass": "@0.88 G2:4 | D2:4",
+        "pad": "@0.55 G3+Bb3+D4:4 | F#3+A3+C4:4",
+        "perc": "@0.95 crash+kick+bdrum:1/2! hat:1/2 kick+snare+clap:1/2! hat:1/2 kick:1/2 ohat:1/2 kick+snare+clap:1/2! hat:1/2 | kick:1/2 hat:1/2 kick+snare+clap:1/2! hat:1/2 kick:1/2 ohat:1/2 snare:1/4 snare:1/4 snare:1/4 snare:1/4",
+        "war": "@0.9 taiko+bdrum:1! r:1 taiko_hi:1/2 taiko_hi:1/2 r:1 | r:1 taiko_hi:1/2 taiko_hi:1/2 r:1 taiko_hi:1/4 taiko_hi:1/4 taiko:1/2!",
+        "riser": "@0.8 r:4 | r:2 swell:2",
+        "timp": "@0.95 G2:1! r:3 | r:3 D3:1/4 D3:1/4 D3:1/4 D3:1/4",
+        "hit": "@1.0 G3+Bb3+D4:1/2! r:7/2 | r:4",
+        "hit_brass": "@1.0 D4+G4+Bb4:1/2! r:7/2 | r:4"
+      }
+    },
+    "groove": {
+      "bars": 8,
+      "chords": "Gm | C | Gm | C | Gm | Bb | C | D7",
+      "parts": {
+        "bone": "@0.92 G2:1/2! G2:1/4 Bb2:1/4 D3:1/2! F3:1/2 G3:1/2! F3:1/2 D3:1/2 Bb2:1/2 | C3:1/2! E3:1/2 G3:1/2 E3:1/2 C3:1! r:1/2 D3:1/2 | G2:1/2! G2:1/4 Bb2:1/4 D3:1/2! F3:1/2 G3:1/2! A3:1/2 G3:1/2 F3:1/2 | E3:1/2! C3:1/2 G2:1/2 C3:1/2 E3:1! r:1/2 F3:1/2 | G2:1/2! Bb2:1/2 D3:1/2 G3:1/2 F3:1/2 D3:1/2 Bb2:1/2 G2:1/2 | Bb2:1/2! D3:1/2 F3:1/2 Bb3:1/2 F3:1! D3:1/2 Bb2:1/2 | C3:1/2! E3:1/2 G3:1/2 E3:1/2 C3:1/2! G2:1/2 A2:1/2 C3:1/2 | D3:1! C3:1/2 A2:1/2 F#2:1 D2:1!",
+        "section": "@0.72 r:1/2 D4+G4+Bb4:1/2! r:1/2 D4+G4+Bb4:1/2 r:1/2 D4+G4+Bb4:1/2! r:1/2 D4+G4+Bb4:1/2 | r:1/2 C4+E4+G4:1/2! r:1/2 C4+E4+G4:1/2 r:1/2 C4+E4+G4:1/2! r:1/2 C4+E4+G4:1/2 | r:1/2 D4+G4+Bb4:1/2! r:1/2 D4+G4+Bb4:1/2 r:1/2 D4+G4+Bb4:1/2! r:1/2 D4+G4+Bb4:1/2 | r:1/2 C4+E4+G4:1/2! r:1/2 C4+E4+G4:1/2 r:1/2 C4+E4+G4:1/2! r:1/2 C4+E4+G4:1/2 | r:1/2 D4+G4+Bb4:1/2! r:1/2 D4+G4+Bb4:1/2 r:1/2 D4+G4+Bb4:1/2! r:1/2 D4+G4+Bb4:1/2 | r:1/2 D4+F4+Bb4:1/2! r:1/2 D4+F4+Bb4:1/2 r:1/2 D4+F4+Bb4:1/2! r:1/2 D4+F4+Bb4:1/2 | r:1/2 C4+E4+G4:1/2! r:1/2 C4+E4+G4:1/2 r:1/2 C4+E4+G4:1/2! r:1/2 C4+E4+G4:1/2 | r:1/2 C4+D4+F#4:1/2! r:1/2 C4+D4+F#4:1/2 r:1/2 C4+D4+F#4:1/2! r:1/2 C4+D4+F#4:1/2",
+        "ostinato": "@0.62 D4:1/2! D4:1/4 D4:1/4 G4:1/2 D4:1/4 D4:1/4 D4:1/2 D4:1/4 D4:1/4 Bb4:1/2 D4:1/4 D4:1/4 | E4:1/2! E4:1/4 E4:1/4 G4:1/2 E4:1/4 E4:1/4 E4:1/2 E4:1/4 E4:1/4 C5:1/2 E4:1/4 E4:1/4 | D4:1/2! D4:1/4 D4:1/4 G4:1/2 D4:1/4 D4:1/4 D4:1/2 D4:1/4 D4:1/4 Bb4:1/2 D4:1/4 D4:1/4 | E4:1/2! E4:1/4 E4:1/4 G4:1/2 E4:1/4 E4:1/4 E4:1/2 E4:1/4 E4:1/4 C5:1/2 E4:1/4 E4:1/4 | D4:1/2! D4:1/4 D4:1/4 G4:1/2 D4:1/4 D4:1/4 D4:1/2 D4:1/4 D4:1/4 Bb4:1/2 D4:1/4 D4:1/4 | D4:1/2! D4:1/4 D4:1/4 F4:1/2 D4:1/4 D4:1/4 D4:1/2 D4:1/4 D4:1/4 Bb4:1/2 D4:1/4 D4:1/4 | E4:1/2! E4:1/4 E4:1/4 G4:1/2 E4:1/4 E4:1/4 E4:1/2 E4:1/4 E4:1/4 C5:1/2 E4:1/4 E4:1/4 | D4:1/2! D4:1/4 D4:1/4 F#4:1/2 D4:1/4 D4:1/4 D4:1/2 D4:1/4 D4:1/4 A4:1/2 D4:1/4 D4:1/4",
+        "bass": "@0.82 G1:1/2! G1:1/2 G1:1/2 G1:1/2! G1:1/2 G1:1/2 G1:1/2! G1:1/2 | C2:1/2! C2:1/2 C2:1/2 C2:1/2! C2:1/2 C2:1/2 C2:1/2! C2:1/2 | G1:1/2! G1:1/2 G1:1/2 G1:1/2! G1:1/2 G1:1/2 G1:1/2! G1:1/2 | C2:1/2! C2:1/2 C2:1/2 C2:1/2! C2:1/2 C2:1/2 C2:1/2! C2:1/2 | G1:1/2! G1:1/2 G1:1/2 G1:1/2! G1:1/2 G1:1/2 G1:1/2! G1:1/2 | Bb1:1/2! Bb1:1/2 Bb1:1/2 Bb1:1/2! Bb1:1/2 Bb1:1/2 Bb1:1/2! Bb1:1/2 | C2:1/2! C2:1/2 C2:1/2 C2:1/2! C2:1/2 C2:1/2 C2:1/2! C2:1/2 | D2:1/2! D2:1/2 D2:1/2 D2:1/2! D2:1/2 D2:1/2 D2:1/2! D2:1/2",
+        "arp": "@0.48 G4+Bb4+D5:4 | E4+G4+C5:4 | G4+Bb4+D5:4 | E4+G4+C5:4 | G4+Bb4+D5:4 | F4+Bb4+D5:4 | E4+G4+C5:4 | F#4+A4+C5+D5:4",
+        "pad": "@0.42 G3+Bb3+D4:4 | G3+C4+E4:4 | G3+Bb3+D4:4 | G3+C4+E4:4 | G3+Bb3+D4:4 | Bb3+D4+F4:4 | G3+C4+E4:4 | A3+C4+D4+F#4:4",
+        "x_tremolo": "@0.5 G5:4 | E5:4 | G5:4 | E5:4 | G5:4 | F5:4 | E5:4 | F#5:4",
+        "x_bones": "@0.8 D3+G3+Bb3:1/2! r:1 D3+G3+Bb3:1/2! r:1 D3+G3+Bb3:1/2! r:1/2 | C3+E3+G3:1/2! r:1 C3+E3+G3:1/2! r:1 C3+E3+G3:1/2! r:1/2 | D3+G3+Bb3:1/2! r:1 D3+G3+Bb3:1/2! r:1 D3+G3+Bb3:1/2! r:1/2 | C3+E3+G3:1/2! r:1 C3+E3+G3:1/2! r:1 C3+E3+G3:1/2! r:1/2 | D3+G3+Bb3:1/2! r:1 D3+G3+Bb3:1/2! r:1 D3+G3+Bb3:1/2! r:1/2 | D3+F3+Bb3:1/2! r:1 D3+F3+Bb3:1/2! r:1 D3+F3+Bb3:1/2! r:1/2 | C3+E3+G3:1/2! r:1 C3+E3+G3:1/2! r:1 C3+E3+G3:1/2! r:1/2 | C3+D3+F#3:1/2! r:1 C3+D3+F#3:1/2! r:1 C3+D3+F#3:1/2! r:1/2",
+        "x_war": "@0.6 taiko_hi:1/2 taiko_hi:1/4 taiko_hi:1/4 field_snare:1/2 taiko_hi:1/2 taiko_hi:1/2 taiko_hi:1/4 taiko_hi:1/4 field_snare:1/2 taiko_hi:1/2 | taiko_hi:1/2 taiko_hi:1/4 taiko_hi:1/4 field_snare:1/2 taiko_hi:1/2 taiko_hi:1/2 taiko_hi:1/4 taiko_hi:1/4 field_snare:1/2 taiko_hi:1/2 | taiko_hi:1/2 taiko_hi:1/4 taiko_hi:1/4 field_snare:1/2 taiko_hi:1/2 taiko_hi:1/2 taiko_hi:1/4 taiko_hi:1/4 field_snare:1/2 taiko_hi:1/2 | taiko_hi:1/2 taiko_hi:1/4 taiko_hi:1/4 field_snare:1/2 taiko_hi:1/2 taiko_hi:1/2 taiko_hi:1/4 taiko_hi:1/4 field_snare:1/2 taiko_hi:1/2 | taiko_hi:1/2 taiko_hi:1/4 taiko_hi:1/4 field_snare:1/2 taiko_hi:1/2 taiko_hi:1/2 taiko_hi:1/4 taiko_hi:1/4 field_snare:1/2 taiko_hi:1/2 | taiko_hi:1/2 taiko_hi:1/4 taiko_hi:1/4 field_snare:1/2 taiko_hi:1/2 taiko_hi:1/2 taiko_hi:1/4 taiko_hi:1/4 field_snare:1/2 taiko_hi:1/2 | taiko_hi:1/2 taiko_hi:1/4 taiko_hi:1/4 field_snare:1/2 taiko_hi:1/2 taiko_hi:1/2 taiko_hi:1/4 taiko_hi:1/4 field_snare:1/2 taiko_hi:1/2 | taiko_hi:1/2 taiko_hi:1/4 taiko_hi:1/4 field_snare:1/2 taiko_hi:1/2 taiko_hi:1/2 taiko_hi:1/4 taiko_hi:1/4 field_snare:1/2 taiko_hi:1/2",
+        "perc": "@0.95 crash+kick+bdrum:1/2! hat:1/2 kick+snare+clap:1/2! hat:1/2 kick:1/2 ohat:1/2 kick+snare+clap:1/2! hat:1/2 | kick:1/2 hat:1/2 kick+snare+clap:1/2! hat:1/2 kick:1/2 ohat:1/2 snare:1/4 snare:1/4 snare:1/4 snare:1/4 | crash+kick+bdrum:1/2! hat:1/2 kick+snare+clap:1/2! hat:1/2 kick:1/2 ohat:1/2 kick+snare+clap:1/2! hat:1/2 | kick:1/2 hat:1/2 kick+snare+clap:1/2! hat:1/2 kick:1/2 ohat:1/2 snare:1/4 snare:1/4 snare:1/4 snare:1/4 | crash+kick+bdrum:1/2! hat:1/2 kick+snare+clap:1/2! hat:1/2 kick:1/2 ohat:1/2 kick+snare+clap:1/2! hat:1/2 | kick:1/2 hat:1/2 kick+snare+clap:1/2! hat:1/2 kick:1/2 ohat:1/2 snare:1/4 snare:1/4 snare:1/4 snare:1/4 | crash+kick+bdrum:1/2! hat:1/2 kick+snare+clap:1/2! hat:1/2 kick:1/2 ohat:1/2 kick+snare+clap:1/2! hat:1/2 | kick:1/2 hat:1/2 kick+snare+clap:1/2! hat:1/2 kick:1/2 ohat:1/2 snare:1/4 snare:1/4 snare:1/4 snare:1/4",
+        "war": "@0.9 taiko+bdrum:1! r:1 taiko_hi:1/2 taiko_hi:1/2 r:1 | r:1 taiko_hi:1/2 taiko_hi:1/2 r:1 taiko_hi:1/4 taiko_hi:1/4 taiko:1/2! | taiko+bdrum:1! r:1 taiko_hi:1/2 taiko_hi:1/2 r:1 | r:1 taiko_hi:1/2 taiko_hi:1/2 r:1 taiko_hi:1/4 taiko_hi:1/4 taiko:1/2! | taiko+bdrum:1! r:1 taiko_hi:1/2 taiko_hi:1/2 r:1 | r:1 taiko_hi:1/2 taiko_hi:1/2 r:1 taiko_hi:1/4 taiko_hi:1/4 taiko:1/2! | taiko+bdrum:1! r:1 taiko_hi:1/2 taiko_hi:1/2 r:1 | r:1 taiko_hi:1/2 taiko_hi:1/2 r:1 taiko_hi:1/4 taiko_hi:1/4 taiko:1/2!",
+        "riser": "@0.8 r:4 | r:2 swell:2 | r:4 | r:2 swell:2 | r:4 | r:2 swell:2 | r:4 | r:2 swell:2",
+        "timp": "@0.95 G2:1! r:3 | r:3 C3:1/4 C3:1/4 C3:1/4 C3:1/4 | G2:1! r:3 | r:3 C3:1/4 C3:1/4 C3:1/4 C3:1/4 | G2:1! r:3 | r:3 Bb2:1/4 Bb2:1/4 Bb2:1/4 Bb2:1/4 | C3:1! r:3 | r:3 D3:1/4 D3:1/4 D3:1/4 D3:1/4",
+        "hit": "@1.0 G3+Bb3+D4:1/2! r:7/2 | r:4 | G3+Bb3+D4:1/2! r:7/2 | r:4 | G3+Bb3+D4:1/2! r:7/2 | r:4 | G3+C4+E4:1/2! r:7/2 | r:4",
+        "hit_brass": "@1.0 D4+G4+Bb4:1/2! r:7/2 | r:4 | D4+G4+Bb4:1/2! r:7/2 | r:4 | D4+G4+Bb4:1/2! r:7/2 | r:4 | E4+G4+C5:1/2! r:7/2 | r:4"
+      },
+      "key": "G dorian"
+    },
+    "brass_clash": {
+      "bars": 8,
+      "chords": "Gm | Eb | Bb | F | Gm | Eb | Cm D7 | Gm D7",
+      "parts": {
+        "chip": "@0.92 G5:1/2! Bb5:1/2 D6:1/2 G6:1 F6:1/2 D6:1/2 Bb5:1/2 | Eb6:3/2! Bb5:1/2 G5:2~ | F5:1/2! Bb5:1/2 D6:1/2 F6:1 D6:1/2 Bb5:1/2 F5:1/2 | C6:3/2! A5:1/2 F5:2~ | G5:1! D6:1/2 G6:1/2 F6:1/2 D6:1/2 Bb5:1/2 G5:1/2 | Eb6:3/2! Bb5:1/2 G5:2~ | C6:1/2 Eb6:1/2 G6:1/2 Eb6:1/2 D6:1! F#5:1 | G5:2~ D5:1 F#5:1",
+        "sax": "@0.78 Bb4:2 D5:2 | G4:2 Bb4:2 | D4:2 F4:2 | A4:2 C5:2 | Bb4:2 D5:2 | G4:2 Bb4:2 | C5:2 A4:2 | Bb4:2 C5:2",
+        "section": "@0.72 r:1/2 D4+G4+Bb4:1/2! r:1/2 D4+G4+Bb4:1/2 r:1/2 D4+G4+Bb4:1/2! r:1/2 D4+G4+Bb4:1/2 | r:1/2 Eb4+G4+Bb4:1/2! r:1/2 Eb4+G4+Bb4:1/2 r:1/2 Eb4+G4+Bb4:1/2! r:1/2 Eb4+G4+Bb4:1/2 | r:1/2 D4+F4+Bb4:1/2! r:1/2 D4+F4+Bb4:1/2 r:1/2 D4+F4+Bb4:1/2! r:1/2 D4+F4+Bb4:1/2 | r:1/2 C4+F4+A4:1/2! r:1/2 C4+F4+A4:1/2 r:1/2 C4+F4+A4:1/2! r:1/2 C4+F4+A4:1/2 | r:1/2 D4+G4+Bb4:1/2! r:1/2 D4+G4+Bb4:1/2 r:1/2 D4+G4+Bb4:1/2! r:1/2 D4+G4+Bb4:1/2 | r:1/2 Eb4+G4+Bb4:1/2! r:1/2 Eb4+G4+Bb4:1/2 r:1/2 Eb4+G4+Bb4:1/2! r:1/2 Eb4+G4+Bb4:1/2 | r:1/2 C4+Eb4+G4:1/2! r:1/2 C4+Eb4+G4:1/2 r:1/2 C4+D4+F#4:1/2! r:1/2 C4+D4+F#4:1/2 | r:1/2 D4+G4+Bb4:1/2! r:1/2 D4+G4+Bb4:1/2 r:1/2 C4+D4+F#4:1/2! r:1/2 C4+D4+F#4:1/2",
+        "ostinato": "@0.6 D4:1/4! G4:1/4 Bb4:1/4 D5:1/4 Bb4:1/4 G4:1/4 Bb4:1/4 D5:1/4 D4:1/4 G4:1/4 Bb4:1/4 D5:1/4 Bb4:1/4 G4:1/4 Bb4:1/4 D5:1/4 | Eb4:1/4! G4:1/4 Bb4:1/4 Eb5:1/4 Bb4:1/4 G4:1/4 Bb4:1/4 Eb5:1/4 Eb4:1/4 G4:1/4 Bb4:1/4 Eb5:1/4 Bb4:1/4 G4:1/4 Bb4:1/4 Eb5:1/4 | D4:1/4! F4:1/4 Bb4:1/4 D5:1/4 Bb4:1/4 F4:1/4 Bb4:1/4 D5:1/4 D4:1/4 F4:1/4 Bb4:1/4 D5:1/4 Bb4:1/4 F4:1/4 Bb4:1/4 D5:1/4 | F4:1/4! A4:1/4 C5:1/4 F5:1/4 C5:1/4 A4:1/4 C5:1/4 F5:1/4 F4:1/4 A4:1/4 C5:1/4 F5:1/4 C5:1/4 A4:1/4 C5:1/4 F5:1/4 | D4:1/4! G4:1/4 Bb4:1/4 D5:1/4 Bb4:1/4 G4:1/4 Bb4:1/4 D5:1/4 D4:1/4 G4:1/4 Bb4:1/4 D5:1/4 Bb4:1/4 G4:1/4 Bb4:1/4 D5:1/4 | Eb4:1/4! G4:1/4 Bb4:1/4 Eb5:1/4 Bb4:1/4 G4:1/4 Bb4:1/4 Eb5:1/4 Eb4:1/4 G4:1/4 Bb4:1/4 Eb5:1/4 Bb4:1/4 G4:1/4 Bb4:1/4 Eb5:1/4 | Eb4:1/4! G4:1/4 C5:1/4 Eb5:1/4 C5:1/4 G4:1/4 C5:1/4 Eb5:1/4 D4:1/4 F#4:1/4 A4:1/4 D5:1/4 A4:1/4 F#4:1/4 A4:1/4 D5:1/4 | D4:1/4! G4:1/4 Bb4:1/4 D5:1/4 Bb4:1/4 G4:1/4 Bb4:1/4 D5:1/4 D4:1/4 F#4:1/4 A4:1/4 D5:1/4 A4:1/4 F#4:1/4 A4:1/4 D5:1/4",
+        "bass": "@0.82 G1:1/2! G1:1/2 G1:1/2 G1:1/2! G1:1/2 G1:1/2 G1:1/2! G1:1/2 | Eb2:1/2! Eb2:1/2 Eb2:1/2 Eb2:1/2! Eb2:1/2 Eb2:1/2 Eb2:1/2! Eb2:1/2 | Bb1:1/2! Bb1:1/2 Bb1:1/2 Bb1:1/2! Bb1:1/2 Bb1:1/2 Bb1:1/2! Bb1:1/2 | F1:1/2! F1:1/2 F1:1/2 F1:1/2! F1:1/2 F1:1/2 F1:1/2! F1:1/2 | G1:1/2! G1:1/2 G1:1/2 G1:1/2! G1:1/2 G1:1/2 G1:1/2! G1:1/2 | Eb2:1/2! Eb2:1/2 Eb2:1/2 Eb2:1/2! Eb2:1/2 Eb2:1/2 Eb2:1/2! Eb2:1/2 | C2:1/2! C2:1/2 C2:1/2 C2:1/2! D2:1/2 D2:1/2 D2:1/2! D2:1/2 | G1:1/2! G1:1/2 G1:1/2 G1:1/2! D2:1/2 D2:1/2 D2:1/2! D2:1/2",
+        "pad": "@0.46 G3+Bb3+D4:4 | G3+Bb3+Eb4:4 | Bb3+D4+F4:4 | A3+C4+F4:4 | G3+Bb3+D4:4 | G3+Bb3+Eb4:4 | G3+C4+Eb4:2 A3+C4+D4+F#4:2 | G3+Bb3+D4:2 A3+C4+D4+F#4:2",
+        "arp": "@0.45 G4+Bb4+D5:4 | G4+Bb4+Eb5:4 | F4+Bb4+D5:4 | F4+A4+C5:4 | G4+Bb4+D5:4 | G4+Bb4+Eb5:4 | G4+C5+Eb5:2 F#4+A4+C5+D5:2 | G4+Bb4+D5:2 F#4+A4+C5+D5:2",
+        "x_tremolo": "@0.5 G5:4 | G5:4 | F5:4 | F5:4 | G5:4 | G5:4 | G5:2 F#5:2 | G5:2 F#5:2",
+        "x_bones": "@0.8 D3+G3+Bb3:1/2! r:1 D3+G3+Bb3:1/2! r:1 D3+G3+Bb3:1/2! r:1/2 | Eb3+G3+Bb3:1/2! r:1 Eb3+G3+Bb3:1/2! r:1 Eb3+G3+Bb3:1/2! r:1/2 | D3+F3+Bb3:1/2! r:1 D3+F3+Bb3:1/2! r:1 D3+F3+Bb3:1/2! r:1/2 | C3+F3+A3:1/2! r:1 C3+F3+A3:1/2! r:1 C3+F3+A3:1/2! r:1/2 | D3+G3+Bb3:1/2! r:1 D3+G3+Bb3:1/2! r:1 D3+G3+Bb3:1/2! r:1/2 | Eb3+G3+Bb3:1/2! r:1 Eb3+G3+Bb3:1/2! r:1 Eb3+G3+Bb3:1/2! r:1/2 | C3+Eb3+G3:1/2! r:1 C3+Eb3+G3:1/2! r:1 C3+D3+F#3:1/2! r:1/2 | D3+G3+Bb3:1/2! r:1 D3+G3+Bb3:1/2! r:1 C3+D3+F#3:1/2! r:1/2",
+        "x_war": "@0.6 taiko_hi:1/2 taiko_hi:1/4 taiko_hi:1/4 field_snare:1/2 taiko_hi:1/2 taiko_hi:1/2 taiko_hi:1/4 taiko_hi:1/4 field_snare:1/2 taiko_hi:1/2 | taiko_hi:1/2 taiko_hi:1/4 taiko_hi:1/4 field_snare:1/2 taiko_hi:1/2 taiko_hi:1/2 taiko_hi:1/4 taiko_hi:1/4 field_snare:1/2 taiko_hi:1/2 | taiko_hi:1/2 taiko_hi:1/4 taiko_hi:1/4 field_snare:1/2 taiko_hi:1/2 taiko_hi:1/2 taiko_hi:1/4 taiko_hi:1/4 field_snare:1/2 taiko_hi:1/2 | taiko_hi:1/2 taiko_hi:1/4 taiko_hi:1/4 field_snare:1/2 taiko_hi:1/2 taiko_hi:1/2 taiko_hi:1/4 taiko_hi:1/4 field_snare:1/2 taiko_hi:1/2 | taiko_hi:1/2 taiko_hi:1/4 taiko_hi:1/4 field_snare:1/2 taiko_hi:1/2 taiko_hi:1/2 taiko_hi:1/4 taiko_hi:1/4 field_snare:1/2 taiko_hi:1/2 | taiko_hi:1/2 taiko_hi:1/4 taiko_hi:1/4 field_snare:1/2 taiko_hi:1/2 taiko_hi:1/2 taiko_hi:1/4 taiko_hi:1/4 field_snare:1/2 taiko_hi:1/2 | taiko_hi:1/2 taiko_hi:1/4 taiko_hi:1/4 field_snare:1/2 taiko_hi:1/2 taiko_hi:1/2 taiko_hi:1/4 taiko_hi:1/4 field_snare:1/2 taiko_hi:1/2 | taiko_hi:1/2 taiko_hi:1/4 taiko_hi:1/4 field_snare:1/2 taiko_hi:1/2 taiko_hi:1/2 taiko_hi:1/4 taiko_hi:1/4 field_snare:1/2 taiko_hi:1/2",
+        "perc": "@0.95 crash+kick+bdrum:1/2! hat:1/2 kick+snare+clap:1/2! hat:1/2 kick:1/2 ohat:1/2 kick+snare+clap:1/2! hat:1/2 | kick:1/2 hat:1/2 kick+snare+clap:1/2! hat:1/2 kick:1/2 ohat:1/2 snare:1/4 snare:1/4 snare:1/4 snare:1/4 | crash+kick+bdrum:1/2! hat:1/2 kick+snare+clap:1/2! hat:1/2 kick:1/2 ohat:1/2 kick+snare+clap:1/2! hat:1/2 | kick:1/2 hat:1/2 kick+snare+clap:1/2! hat:1/2 kick:1/2 ohat:1/2 snare:1/4 snare:1/4 snare:1/4 snare:1/4 | crash+kick+bdrum:1/2! hat:1/2 kick+snare+clap:1/2! hat:1/2 kick:1/2 ohat:1/2 kick+snare+clap:1/2! hat:1/2 | kick:1/2 hat:1/2 kick+snare+clap:1/2! hat:1/2 kick:1/2 ohat:1/2 snare:1/4 snare:1/4 snare:1/4 snare:1/4 | crash+kick+bdrum:1/2! hat:1/2 kick+snare+clap:1/2! hat:1/2 kick:1/2 ohat:1/2 kick+snare+clap:1/2! hat:1/2 | kick:1/2 hat:1/2 kick+snare+clap:1/2! hat:1/2 kick:1/2 ohat:1/2 snare:1/4 snare:1/4 snare:1/4 snare:1/4",
+        "war": "@0.9 taiko+bdrum:1! r:1 taiko_hi:1/2 taiko_hi:1/2 r:1 | r:1 taiko_hi:1/2 taiko_hi:1/2 r:1 taiko_hi:1/4 taiko_hi:1/4 taiko:1/2! | taiko+bdrum:1! r:1 taiko_hi:1/2 taiko_hi:1/2 r:1 | r:1 taiko_hi:1/2 taiko_hi:1/2 r:1 taiko_hi:1/4 taiko_hi:1/4 taiko:1/2! | taiko+bdrum:1! r:1 taiko_hi:1/2 taiko_hi:1/2 r:1 | r:1 taiko_hi:1/2 taiko_hi:1/2 r:1 taiko_hi:1/4 taiko_hi:1/4 taiko:1/2! | taiko+bdrum:1! r:1 taiko_hi:1/2 taiko_hi:1/2 r:1 | r:1 taiko_hi:1/2 taiko_hi:1/2 r:1 taiko_hi:1/4 taiko_hi:1/4 taiko:1/2!",
+        "riser": "@0.8 r:4 | r:2 swell:2 | r:4 | r:2 swell:2 | r:4 | r:2 swell:2 | r:4 | r:2 swell:2",
+        "timp": "@0.95 G2:1! r:3 | r:3 Eb3:1/4 Eb3:1/4 Eb3:1/4 Eb3:1/4 | Bb2:1! r:3 | r:3 F2:1/4 F2:1/4 F2:1/4 F2:1/4 | G2:1! r:3 | r:3 Eb3:1/4 Eb3:1/4 Eb3:1/4 Eb3:1/4 | C3:1! r:3 | r:3 D3:1/4 D3:1/4 D3:1/4 D3:1/4",
+        "hit": "@1.0 G3+Bb3+D4:1/2! r:7/2 | r:4 | Bb3+D4+F4:1/2! r:7/2 | r:4 | G3+Bb3+D4:1/2! r:7/2 | r:4 | G3+C4+Eb4:1/2! r:7/2 | r:4",
+        "hit_brass": "@1.0 D4+G4+Bb4:1/2! r:7/2 | r:4 | D4+F4+Bb4:1/2! r:7/2 | r:4 | D4+G4+Bb4:1/2! r:7/2 | r:4 | Eb4+G4+C5:1/2! r:7/2 | r:4"
+      }
+    },
+    "feint": {
+      "bars": 8,
+      "chords": "Cm | Cm | Ab | G7 | Cm | Cm | Am7b5 | D7",
+      "parts": {
+        "flute": "@0.9 C5:3/2! Eb5:1/2 G5:2 | G5:1 F5:1/2 Eb5:1/2 C5:2 | Ab5:3/2! Eb5:1/2 C5:2 | B4:1 D5:1/2 G5:1/2 D5:2 | C5:3/2! Eb5:1/2 G5:2~ | Bb5:1 G5:1/2 Eb5:1/2 C5:2 | Eb5:1 C5:1 A4:2 | F#4:1 A4:1 C5:1 D5:1",
+        "sax": "@0.74 Eb4:2 G4:2 | C4:2 Eb4:2 | C4:2 Ab4:2 | D4:2 F4:2 | Eb4:2 G4:2 | C4:2 Eb4:2 | C4:2 Eb4:2 | D4:2 F#4:2",
+        "ostinato": "@0.56 C4:1/2! C4:1/4 C4:1/4 Eb4:1/2 C4:1/4 C4:1/4 C4:1/2 C4:1/4 C4:1/4 G4:1/2 C4:1/4 C4:1/4 | C4:1/2! C4:1/4 C4:1/4 Eb4:1/2 C4:1/4 C4:1/4 C4:1/2 C4:1/4 C4:1/4 G4:1/2 C4:1/4 C4:1/4 | C4:1/2! C4:1/4 C4:1/4 Eb4:1/2 C4:1/4 C4:1/4 C4:1/2 C4:1/4 C4:1/4 Ab4:1/2 C4:1/4 C4:1/4 | D4:1/2! D4:1/4 D4:1/4 F4:1/2 D4:1/4 D4:1/4 D4:1/2 D4:1/4 D4:1/4 G4:1/2 D4:1/4 D4:1/4 | C4:1/2! C4:1/4 C4:1/4 Eb4:1/2 C4:1/4 C4:1/4 C4:1/2 C4:1/4 C4:1/4 G4:1/2 C4:1/4 C4:1/4 | C4:1/2! C4:1/4 C4:1/4 Eb4:1/2 C4:1/4 C4:1/4 C4:1/2 C4:1/4 C4:1/4 G4:1/2 C4:1/4 C4:1/4 | C4:1/2! C4:1/4 C4:1/4 Eb4:1/2 C4:1/4 C4:1/4 C4:1/2 C4:1/4 C4:1/4 G4:1/2 C4:1/4 C4:1/4 | C4:1/2! C4:1/4 C4:1/4 D4:1/2 C4:1/4 C4:1/4 C4:1/2 C4:1/4 C4:1/4 F#4:1/2 C4:1/4 C4:1/4",
+        "bass": "@0.78 C2:4 | C2:4 | Ab1:4 | G1:4 | C2:4 | C2:4 | A1:4 | D2:4",
+        "pad": "@0.48 G3+C4+Eb4:4 | G3+C4+Eb4:4 | Ab3+C4+Eb4:4 | G3+B3+D4+F4:4 | G3+C4+Eb4:4 | G3+C4+Eb4:4 | G3+A3+C4+Eb4:4 | A3+C4+D4+F#4:4",
+        "arp": "@0.36 C4+Eb4+G4:4 | C4+Eb4+G4:4 | C4+Eb4+Ab4:4 | D4+F4+G4+B4:4 | C4+Eb4+G4:4 | C4+Eb4+G4:4 | C4+Eb4+G4+A4:4 | C4+D4+F#4+A4:4",
+        "perc": "@0.95 crash+kick+bdrum:1/2! field_snare:1/4 field_snare:1/4 kick+field_snare+clap:1/2! field_snare:1/2 kick:1/2 field_snare:1/4 field_snare:1/4 kick+field_snare+clap:1/2! field_snare:1/2 | kick:1/2 field_snare:1/4 field_snare:1/4 kick+field_snare+clap:1/2! field_snare:1/2 kick:1/2 field_snare:1/4 field_snare:1/4 snare:1/4 snare:1/4 snare:1/4 snare:1/4 | crash+kick+bdrum:1/2! field_snare:1/4 field_snare:1/4 kick+field_snare+clap:1/2! field_snare:1/2 kick:1/2 field_snare:1/4 field_snare:1/4 kick+field_snare+clap:1/2! field_snare:1/2 | kick:1/2 field_snare:1/4 field_snare:1/4 kick+field_snare+clap:1/2! field_snare:1/2 kick:1/2 field_snare:1/4 field_snare:1/4 snare:1/4 snare:1/4 snare:1/4 snare:1/4 | crash+kick+bdrum:1/2! field_snare:1/4 field_snare:1/4 kick+field_snare+clap:1/2! field_snare:1/2 kick:1/2 field_snare:1/4 field_snare:1/4 kick+field_snare+clap:1/2! field_snare:1/2 | kick:1/2 field_snare:1/4 field_snare:1/4 kick+field_snare+clap:1/2! field_snare:1/2 kick:1/2 field_snare:1/4 field_snare:1/4 snare:1/4 snare:1/4 snare:1/4 snare:1/4 | crash+kick+bdrum:1/2! field_snare:1/4 field_snare:1/4 kick+field_snare+clap:1/2! field_snare:1/2 kick:1/2 field_snare:1/4 field_snare:1/4 kick+field_snare+clap:1/2! field_snare:1/2 | kick:1/2 field_snare:1/4 field_snare:1/4 kick+field_snare+clap:1/2! field_snare:1/2 kick:1/2 field_snare:1/4 field_snare:1/4 snare:1/4 snare:1/4 snare:1/4 snare:1/4",
+        "x_tremolo": "@0.5 G5:4 | G5:4 | Ab5:4 | F5:4 | G5:4 | G5:4 | G5:4 | F#5:4",
+        "x_bones": "@0.8 C3+Eb3+G3:1/2! r:1 C3+Eb3+G3:1/2! r:1 C3+Eb3+G3:1/2! r:1/2 | C3+Eb3+G3:1/2! r:1 C3+Eb3+G3:1/2! r:1 C3+Eb3+G3:1/2! r:1/2 | C3+Eb3+Ab3:1/2! r:1 C3+Eb3+Ab3:1/2! r:1 C3+Eb3+Ab3:1/2! r:1/2 | D3+F3+G3:1/2! r:1 D3+F3+G3:1/2! r:1 D3+F3+G3:1/2! r:1/2 | C3+Eb3+G3:1/2! r:1 C3+Eb3+G3:1/2! r:1 C3+Eb3+G3:1/2! r:1/2 | C3+Eb3+G3:1/2! r:1 C3+Eb3+G3:1/2! r:1 C3+Eb3+G3:1/2! r:1/2 | C3+Eb3+G3:1/2! r:1 C3+Eb3+G3:1/2! r:1 C3+Eb3+G3:1/2! r:1/2 | C3+D3+F#3:1/2! r:1 C3+D3+F#3:1/2! r:1 C3+D3+F#3:1/2! r:1/2",
+        "war": "@0.9 taiko+bdrum:1! r:1 taiko_hi:1/2 taiko_hi:1/2 r:1 | r:1 taiko_hi:1/2 taiko_hi:1/2 r:1 taiko_hi:1/4 taiko_hi:1/4 taiko:1/2! | taiko+bdrum:1! r:1 taiko_hi:1/2 taiko_hi:1/2 r:1 | r:1 taiko_hi:1/2 taiko_hi:1/2 r:1 taiko_hi:1/4 taiko_hi:1/4 taiko:1/2! | taiko+bdrum:1! r:1 taiko_hi:1/2 taiko_hi:1/2 r:1 | r:1 taiko_hi:1/2 taiko_hi:1/2 r:1 taiko_hi:1/4 taiko_hi:1/4 taiko:1/2! | taiko+bdrum:1! r:1 taiko_hi:1/2 taiko_hi:1/2 r:1 | r:1 taiko_hi:1/2 taiko_hi:1/2 r:1 taiko_hi:1/4 taiko_hi:1/4 taiko:1/2!",
+        "riser": "@0.8 r:4 | r:2 swell:2 | r:4 | r:2 swell:2 | r:4 | r:2 swell:2 | r:4 | r:2 swell:2",
+        "timp": "@0.95 C3:1! r:3 | r:3 C3:1/4 C3:1/4 C3:1/4 C3:1/4 | Ab2:1! r:3 | r:3 G2:1/4 G2:1/4 G2:1/4 G2:1/4 | C3:1! r:3 | r:3 C3:1/4 C3:1/4 C3:1/4 C3:1/4 | A2:1! r:3 | r:3 D3:1/4 D3:1/4 D3:1/4 D3:1/4",
+        "hit": "@1.0 G3+C4+Eb4:1/2! r:7/2 | r:4 | Ab3+C4+Eb4:1/2! r:7/2 | r:4 | G3+C4+Eb4:1/2! r:7/2 | r:4 | G3+A3+C4:1/2! r:7/2 | r:4",
+        "hit_brass": "@1.0 Eb4+G4+C5:1/2! r:7/2 | r:4 | Eb4+Ab4+C5:1/2! r:7/2 | r:4 | Eb4+G4+C5:1/2! r:7/2 | r:4 | Eb4+G4+A4:1/2! r:7/2 | r:4"
+      },
+      "key": "C minor"
+    },
+    "skybreak": {
+      "bars": 8,
+      "chords": "Bb | F/A | Gm | Eb | Cm | F | Bb Eb | F",
+      "parts": {
+        "lead": "@0.94 F5:1! Bb5:1 D6:3/2 C6:1/2 | C6:3~ A5:1/2 F5:1/2 | G5:1/2 A5:1/2 Bb5:1 D6:1 C6:1 | Eb6:3/2 D6:1/2 Bb5:1 G5:1 | C6:1! Eb6:1 C6:1 G5:1 | A5:1 F5:1 C5:2 | D5:1 F5:1 G5:1 Bb5:1 | C6:3~ A5:1",
+        "flute": "@0.74 D6:2 F6:2 | C6:2 F6:2 | D6:2 Bb5:2 | G5:2 Bb5:2 | G5:2 Eb6:2 | C6:2 A5:2 | D6:2 Eb6:2 | F6:2 C6:2",
+        "pad": "@0.6 Bb3+D4+F4:4 | A3+C4+F4:4 | G3+Bb3+D4:4 | G3+Bb3+Eb4:4 | G3+C4+Eb4:4 | A3+C4+F4:4 | Bb3+D4+F4:2 G3+Bb3+Eb4:2 | A3+C4+F4:4",
+        "arp": "@0.48 F4+Bb4+D5:4 | F4+A4+C5:4 | G4+Bb4+D5:4 | G4+Bb4+Eb5:4 | G4+C5+Eb5:4 | F4+A4+C5:4 | F4+Bb4+D5:2 G4+Bb4+Eb5:2 | F4+A4+C5:4",
+        "bass": "@0.74 Bb1:4 | A1:4 | G1:4 | Eb2:4 | C2:4 | F1:4 | Bb1:2 Eb2:2 | F1:4",
+        "perc": "@0.95 crash+kick+bdrum:1/2! ride:1/2 kick+snare+clap:1/2! ride:1/2 kick:1/2 ride:1/2 kick+snare+clap:1/2! ride:1/2 | kick:1/2 ride:1/2 kick+snare+clap:1/2! ride:1/2 kick:1/2 ride:1/2 snare:1/4 snare:1/4 snare:1/4 snare:1/4 | crash+kick+bdrum:1/2! ride:1/2 kick+snare+clap:1/2! ride:1/2 kick:1/2 ride:1/2 kick+snare+clap:1/2! ride:1/2 | kick:1/2 ride:1/2 kick+snare+clap:1/2! ride:1/2 kick:1/2 ride:1/2 snare:1/4 snare:1/4 snare:1/4 snare:1/4 | crash+kick+bdrum:1/2! ride:1/2 kick+snare+clap:1/2! ride:1/2 kick:1/2 ride:1/2 kick+snare+clap:1/2! ride:1/2 | kick:1/2 ride:1/2 kick+snare+clap:1/2! ride:1/2 kick:1/2 ride:1/2 snare:1/4 snare:1/4 snare:1/4 snare:1/4 | crash+kick+bdrum:1/2! ride:1/2 kick+snare+clap:1/2! ride:1/2 kick:1/2 ride:1/2 kick+snare+clap:1/2! ride:1/2 | kick:1/2 ride:1/2 kick+snare+clap:1/2! ride:1/2 kick:1/2 ride:1/2 snare:1/4 snare:1/4 snare:1/4 snare:1/4",
+        "x_tremolo": "@0.38 F5:4 | F5:4 | G5:4 | G5:4 | G5:4 | F5:4 | F5:2 G5:2 | F5:4",
+        "war": "@0.9 taiko+bdrum:1! r:1 taiko_hi:1/2 taiko_hi:1/2 r:1 | r:1 taiko_hi:1/2 taiko_hi:1/2 r:1 taiko_hi:1/4 taiko_hi:1/4 taiko:1/2! | taiko+bdrum:1! r:1 taiko_hi:1/2 taiko_hi:1/2 r:1 | r:1 taiko_hi:1/2 taiko_hi:1/2 r:1 taiko_hi:1/4 taiko_hi:1/4 taiko:1/2! | taiko+bdrum:1! r:1 taiko_hi:1/2 taiko_hi:1/2 r:1 | r:1 taiko_hi:1/2 taiko_hi:1/2 r:1 taiko_hi:1/4 taiko_hi:1/4 taiko:1/2! | taiko+bdrum:1! r:1 taiko_hi:1/2 taiko_hi:1/2 r:1 | r:1 taiko_hi:1/2 taiko_hi:1/2 r:1 taiko_hi:1/4 taiko_hi:1/4 taiko:1/2!",
+        "riser": "@0.8 r:4 | r:2 swell:2 | r:4 | r:2 swell:2 | r:4 | r:2 swell:2 | r:4 | r:2 swell:2",
+        "timp": "@0.95 Bb2:1! r:3 | r:3 A2:1/4 A2:1/4 A2:1/4 A2:1/4 | G2:1! r:3 | r:3 Eb3:1/4 Eb3:1/4 Eb3:1/4 Eb3:1/4 | C3:1! r:3 | r:3 F2:1/4 F2:1/4 F2:1/4 F2:1/4 | Bb2:1! r:3 | r:3 F2:1/4 F2:1/4 F2:1/4 F2:1/4",
+        "hit": "@1.0 Bb3+D4+F4:1/2! r:7/2 | r:4 | G3+Bb3+D4:1/2! r:7/2 | r:4 | G3+C4+Eb4:1/2! r:7/2 | r:4 | Bb3+D4+F4:1/2! r:7/2 | r:4",
+        "hit_brass": "@1.0 D4+F4+Bb4:1/2! r:7/2 | r:4 | D4+G4+Bb4:1/2! r:7/2 | r:4 | Eb4+G4+C5:1/2! r:7/2 | r:4 | D4+F4+Bb4:1/2! r:7/2 | r:4"
+      },
+      "key": "Bb major"
+    },
+    "turn": {
+      "bars": 4,
+      "chords": "Eb | Cm | D7 | D7",
+      "parts": {
+        "section": "@0.95 Eb5+G5+Bb5:1/2! r:1/2 Eb5+G5+Bb5:1/2! r:1/2 Eb5+G5+Bb5:2- | C5+Eb5+G5:1/2! r:1/2 C5+Eb5+G5:1/2! r:1/2 C5+Eb5+G5:2- | D5+F#5+A5:1/2! r:1/2 D5+F#5+A5:1/2! r:1/2 F#5+A5+C6:1/2! r:1/2 F#5+A5+C6:1/2! r:1/2 | F#5+C6+D6:1! r:1 F#5+A5+D6:2-",
+        "bone": "@0.92 Eb2:1! Eb2:1 G2:1 Bb2:1 | C3:1! C3:1 Eb3:1 G3:1 | D2:1! F#2:1 A2:1 C3:1 | D3:1! C3:1/2 A2:1/2 F#2:1 D2:1!",
+        "chip": "@0.84 Eb4:1/4! G4:1/4 Bb4:1/4 Eb5:1/4 Bb4:1/4 G4:1/4 Bb4:1/4 Eb5:1/4 Eb4:1/4 G4:1/4 Bb4:1/4 Eb5:1/4 Bb4:1/4 G4:1/4 Bb4:1/4 Eb5:1/4 | Eb4:1/4! G4:1/4 C5:1/4 Eb5:1/4 C5:1/4 G4:1/4 C5:1/4 Eb5:1/4 Eb4:1/4 G4:1/4 C5:1/4 Eb5:1/4 C5:1/4 G4:1/4 C5:1/4 Eb5:1/4 | F#4:1/4! A4:1/4 C5:1/4 F#5:1/4 C5:1/4 A4:1/4 C5:1/4 F#5:1/4 F#4:1/4 A4:1/4 C5:1/4 F#5:1/4 C5:1/4 A4:1/4 C5:1/4 F#5:1/4 | F#4:1/4! A4:1/4 C5:1/4 F#5:1/4 C5:1/4 A4:1/4 C5:1/4 F#5:1/4 F#4:1/4 A4:1/4 C5:1/4 F#5:1/4 C5:1/4 A4:1/4 C5:1/4 F#5:1/4",
+        "ostinato": "@0.66 Eb4:1/4! G4:1/4 Bb4:1/4 Eb5:1/4 Bb4:1/4 G4:1/4 Bb4:1/4 Eb5:1/4 Eb4:1/4 G4:1/4 Bb4:1/4 Eb5:1/4 Bb4:1/4 G4:1/4 Bb4:1/4 Eb5:1/4 | Eb4:1/4! G4:1/4 C5:1/4 Eb5:1/4 C5:1/4 G4:1/4 C5:1/4 Eb5:1/4 Eb4:1/4 G4:1/4 C5:1/4 Eb5:1/4 C5:1/4 G4:1/4 C5:1/4 Eb5:1/4 | F#4:1/4! A4:1/4 C5:1/4 F#5:1/4 C5:1/4 A4:1/4 C5:1/4 F#5:1/4 F#4:1/4 A4:1/4 C5:1/4 F#5:1/4 C5:1/4 A4:1/4 C5:1/4 F#5:1/4 | F#4:1/4! A4:1/4 C5:1/4 F#5:1/4 C5:1/4 A4:1/4 C5:1/4 F#5:1/4 F#4:1/4 A4:1/4 C5:1/4 F#5:1/4 C5:1/4 A4:1/4 C5:1/4 F#5:1/4",
+        "bass": "@0.84 Eb2:1/2! Eb2:1/2 Eb2:1/2 Eb2:1/2! Eb2:1/2 Eb2:1/2 Eb2:1/2! Eb2:1/2 | C2:1/2! C2:1/2 C2:1/2 C2:1/2! C2:1/2 C2:1/2 C2:1/2! C2:1/2 | D2:1/2! D2:1/2 D2:1/2 D2:1/2! D2:1/2 D2:1/2 D2:1/2! D2:1/2 | D2:1/2! D2:1/2 D2:1/2 D2:1/2! D2:1/2 D2:1/2 D2:1/2! D2:1/2",
+        "pad": "@0.6 Eb3+G3+Bb3:4 | C4+Eb4+G4:4 | D3+F#3+A3:4 | D3+F#3+C4:4",
+        "x_tremolo": "@0.5 G5:4 | G5:4 | F#5:4 | F#5:4",
+        "x_bones": "@0.8 Eb3+G3+Bb3:1/2! r:1 Eb3+G3+Bb3:1/2! r:1 Eb3+G3+Bb3:1/2! r:1/2 | C3+Eb3+G3:1/2! r:1 C3+Eb3+G3:1/2! r:1 C3+Eb3+G3:1/2! r:1/2 | C3+D3+F#3:1/2! r:1 C3+D3+F#3:1/2! r:1 C3+D3+F#3:1/2! r:1/2 | C3+D3+F#3:1/2! r:1 C3+D3+F#3:1/2! r:1 C3+D3+F#3:1/2! r:1/2",
+        "perc": "@0.95 crash+kick+bdrum:1/2! hat:1/2 kick+snare+clap:1/2! hat:1/2 kick:1/2 ohat:1/2 kick+snare+clap:1/2! hat:1/2 | kick:1/2 hat:1/2 kick+snare+clap:1/2! hat:1/2 kick:1/2 ohat:1/2 snare:1/4 snare:1/4 snare:1/4 snare:1/4 | crash+kick+bdrum:1/2! hat:1/2 kick+snare+clap:1/2! hat:1/2 kick:1/2 ohat:1/2 kick+snare+clap:1/2! hat:1/2 | kick:1/2 hat:1/2 kick+snare+clap:1/2! hat:1/2 kick:1/2 ohat:1/2 snare:1/4 snare:1/4 snare:1/4 snare:1/4",
+        "war": "@0.9 taiko+bdrum:1! r:1 taiko_hi:1/2 taiko_hi:1/2 r:1 | r:1 taiko_hi:1/2 taiko_hi:1/2 r:1 taiko_hi:1/4 taiko_hi:1/4 taiko:1/2! | taiko+bdrum:1! r:1 taiko_hi:1/2 taiko_hi:1/2 r:1 | r:1 taiko_hi:1/2 taiko_hi:1/2 r:1 taiko_hi:1/4 taiko_hi:1/4 taiko:1/2!",
+        "riser": "@0.8 r:4 | r:2 swell:2 | r:4 | r:2 swell:2",
+        "timp": "@0.95 Eb3:1! r:3 | r:3 C3:1/4 C3:1/4 C3:1/4 C3:1/4 | D3:1! r:3 | r:3 D3:1/4 D3:1/4 D3:1/4 D3:1/4",
+        "hit": "@1.0 G3+Bb3+Eb4:1/2! r:7/2 | r:4 | A3+C4+D4:1/2! r:7/2 | r:4",
+        "hit_brass": "@1.0 Eb4+G4+Bb4:1/2! r:7/2 | r:4 | D4+F#4+A4:1/2! r:7/2 | r:4"
+      }
+    }
+  },
+  "arrangement": [
+    "strut_in",
+    "groove",
+    "brass_clash",
+    "feint",
+    "skybreak",
+    "brass_clash",
+    "turn"
+  ]
+}

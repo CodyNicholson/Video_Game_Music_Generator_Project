@@ -4,6 +4,7 @@ file fills in the repeating accompaniment (ostinatos, stabs, drums), which would
 tokens in JSON. Edit here and re-run it, then render the JSON with the chiptune-composer skill."""
 
 import json
+import re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -46,6 +47,11 @@ def bars_of(chords):
 
 def join(bars):
     return " | ".join(bars)
+
+
+def octave_shift(text, shift):
+    """Moves every pitch in a part by whole octaves without touching accidentals."""
+    return re.sub(r"([A-G][#b]?)(\d)(?=[:+])", lambda m: f"{m.group(1)}{int(m.group(2)) + shift}", text)
 
 
 # ---- Accompaniment for 4/4. Each takes one bar's chords and gives one bar of notes. ----
@@ -753,8 +759,485 @@ def sovereign_wrath():
     }
 
 
+# ---- Song four: Corsairs of the Jetstream. 158 BPM, A minor, bright sunlit high-altitude dogfight. ----
+
+def corsairs_of_the_jetstream():
+    voices = dict(TEMPEST_VOICES)
+
+    updraft = {
+        "bars": 4, "chords": "E7 | F | E7 | E7",
+        "parts": {
+            "trumpets": "@0.9 E4:1/2! A4:1/2 C5:1 E5:2~ | F5:1! C5:1/2 A4:1/2 F4:2 | E4:1/2! G#4:1/2 B4:1/2 D5:1/2 E5:2~ | E4+G#4+B4:1/2! r:1/2 E4+G#4+D5:1/2! r:1/2 E4+G#4+E5:2-",
+            "horns": "@0.84 E3+B3:4 | F3+C4:4 | E3+B3:2 E3+D4:2 | E3+G#3+D4:4",
+            "bones": "@0.86 E2+B2:4 | F2+C3:4 | E2+B2:2 E2+D3:2 | E2+B2:1/2! r:1/2 E2+B2:1/2! r:1/2 E2+D3:2-",
+            "tuba": "@0.86 E1:4 | F1:4 | E1:4 | E1:4",
+            "strings": "@0.62 E3+G#3+B3:4 | F3+A3+C4:4 | E3+G#3+D4:4 | E3+G#3+D4:4",
+            "timp": "@0.9 E2:1! r:3 | F2:1! r:3 | {E2:1/4}*16 | {E2:1/4}*12 E2:1!",
+            "perc": "@0.84 gong:1 r:3 | cymbal:1 r:3 | swell:4 | " + FILL,
+            "war": "@0.7 taiko:1! r:3 | taiko:1! r:3 | {taiko:1/2}*4 {taiko_hi:1/2}*4 | {taiko_hi:1/4}*8 taiko:2!",
+        },
+    }
+
+    pursuit_chords = "Am | Am | F | E | Am | Am | Dm F | E7"
+    riff = ("A2:1/2! A2:1/4 C3:1/4 E3:1/2! A3:1/2 G3:1/2 E3:1/2 C3:1/2 B2:1/2 | "
+            "A2:1/2! E3:1/2 C3:1/2 A2:1/2 r:1/2 E2:1/2 G2:1/2 A2:1/2 | "
+            "F2:1/2! F2:1/4 A2:1/4 C3:1/2! F3:1/2 E3:1/2 C3:1/2 A2:1/2 G2:1/2 | "
+            "E2:1/2! G#2:1/2 B2:1/2 E3:1/2! r:1/2 B2:1/2 G#2:1/2 E2:1/2 | "
+            "A2:1/2! A2:1/4 C3:1/4 E3:1/2! A3:1/2 B3:1/2 A3:1/2 G3:1/2 E3:1/2 | "
+            "C3:1/2! E3:1/2 A3:1/2 G3:1/2 E3:1! C3:1/2 A2:1/2 | "
+            "D3:3/4! F3:3/4 A3:1/2! F2:3/4! A2:3/4 C3:1/2! | "
+            "E3:1! D3:1/2 B2:1/2 G#2:1 E2:1!")
+    bars = bars_of(pursuit_chords)
+    pursuit = {
+        "bars": 8, "chords": pursuit_chords,
+        "parts": {
+            "bones": "@0.9 " + riff,
+            "horns": "@0.74 " + octave_shift(riff, 1),
+            "spiccato": "@0.68 " + join(gallop(bar) for bar in bars),
+            "celli": "@0.76 " + join(drive_332(bar, 36) for bar in bars),
+            "basses": "@0.76 " + join(drive_332(bar, 24) for bar in bars),
+            "tuba": "@0.66 " + join(held_bass(bar, 24) for bar in bars),
+            "strings": "@0.44 " + join(pad(bar) for bar in bars),
+            "timp": "@0.82 A2:1! r:3 | r:2 A2:1/2 A2:1/2 A2:1! | F2:1! r:3 | {E2:1/4}*8 E2:2! | A2:1! r:3 | r:2 A2:1/2 A2:1/2 A2:1! | D3:1! r:1 F2:1! r:1 | {E2:1/4}*12 E2:1!",
+            "perc": "@0.6 " + join([BEAT] * 7 + [FILL]),
+            "war": "@0.7 " + join([WAR] * 7 + ["r:4"]),
+            **danger_parts(pursuit_chords),
+        },
+    }
+
+    def jetstream(big):
+        chords = "Am | F | C | G | Am | F | Dm E7 | Am E7"
+        bars = bars_of(chords)
+        melody = ("E5:1! A5:1/2 B5:1/2 C6:3/2! B5:1/2 | A5:1 F5:1/2 A5:1/2 C6:2~ | "
+                  "G5:1! C6:1/2 D6:1/2 E6:3/2! D6:1/2 | B5:2~ G5:1/2 A5:1/2 B5:1 | "
+                  "A5:1! E5:1/2 A5:1/2 C6:1 E6:1 | D6:3/2! C6:1/2 A5:1 F5:1 | "
+                  "A5:1 D6:1/2 C6:1/2 B5:1 G#5:1 | A5:2~ E5:1 G#5:1")
+        counter = ("C4:2 E4:2 | C4:2 A3:2 | E4:2 G4:2 | D4:2 G4:2 | "
+                   "C4:2 E4:2 | A3:2 C4:2 | F4:2 E4:2 | E4:2 D4:2")
+        parts = {
+            "trumpets": "@0.95 " + melody,
+            "horns": "@0.8 " + counter,
+            "bones": "@0.8 " + join(offbeat_stabs(bar, 48) for bar in bars),
+            "winds": "@0.68 " + join(runs(bar, 72) for bar in bars),
+            "spiccato": "@0.66 " + join(runs(bar) for bar in bars),
+            "celli": "@0.78 " + join(drive_332(bar, 36) for bar in bars),
+            "basses": "@0.78 " + join(drive_332(bar, 24) for bar in bars),
+            "tuba": "@0.72 " + join(held_bass(bar, 24) for bar in bars),
+            "strings": "@0.5 " + join(pad(bar) for bar in bars),
+            "timp": "@0.85 A2:1! r:3 | F2:1! r:3 | C3:1! r:3 | G2:1! r:3 | A2:1! r:3 | F2:1! r:3 | D3:1! r:1 E2:1! r:1 | A2:1! r:2 E2:1/2 E2:1/2",
+            "perc": "@0.68 cymbal+bdrum:1! field_snare:1/2 field_snare:1/4 field_snare:1/4 bdrum:1/2 bdrum:1/2 field_snare:1 | " + join([BEAT] * 3) + " | cymbal+bdrum:1! field_snare:1/2 field_snare:1/4 field_snare:1/4 bdrum:1/2 bdrum:1/2 field_snare:1 | " + join([BEAT] * 2) + " | " + FILL,
+            "war": "@0.68 " + join([WAR] * 7 + ["r:4"]),
+            **danger_parts(chords),
+        }
+        if big:
+            parts["violins"] = "@0.82 " + octave_shift(melody, 1)
+            parts["choir"] = "@0.62 " + join(pad(bar, 60) for bar in bars)
+            parts["bells"] = "@0.58 A5:1 r:3 | F6:1 r:3 | E6:1 r:3 | D6:1 r:3 | A5:1 r:3 | F6:1 r:3 | D6:1 r:1 E6:1 r:1 | A5:1 r:3"
+        return {"bars": 8, "chords": chords, "parts": parts}
+
+    cross_chords = "Dm | F | C | G | Dm | F | Bm7b5 | E7"
+    bars = bars_of(cross_chords)
+    crosswind = {
+        "bars": 8, "chords": cross_chords,
+        "parts": {
+            "horns": "@0.92 D4:3/2! F4:1/2 A4:2 | A4:1 G4:1/2 F4:1/2 C4:2 | E4:3/2! G4:1/2 C5:2 | B4:1 G4:1 D4:2 | "
+                     "D4:3/2! F4:1/2 A4:1 D5:1 | C5:1 A4:1/2 F4:1/2 C4:2 | F4:1 D4:1/2 F4:1/2 B4:2 | G#4:1 B4:1 E5:2-",
+            "trumpets": "@0.84 r:4 | r:2 C5+F5+A5:1/2! r:1/2 C5+F5+A5:1/2! r:1/2 | r:4 | r:2 B4+D5+G5:1/2! r:1/2 B4+D5+G5:1/2! r:1/2 | "
+                        "r:4 | r:2 C5+F5+A5:1/2! r:1/2 C5+F5+A5:1/2! r:1/2 | r:2 D5+F5+B5:1/2! r:1/2 D5+F5+B5:1/2! r:1/2 | G#4+B4+E5:1/2! r:1/2 G#4+B4+D5:1/2! r:1/2 G#4+B4+E5:2-",
+            "winds": "@0.72 r:2 D5:1/4 F5:1/4 A5:1/4 D6:1/4 F6:1 | r:2 C5:1/4 F5:1/4 A5:1/4 C6:1/4 F6:1 | r:2 C5:1/4 E5:1/4 G5:1/4 C6:1/4 E6:1 | r:2 B4:1/4 D5:1/4 G5:1/4 B5:1/4 D6:1 | "
+                     "r:2 D5:1/4 F5:1/4 A5:1/4 D6:1/4 F6:1 | r:2 C5:1/4 F5:1/4 A5:1/4 C6:1/4 F6:1 | r:2 B4:1/4 D5:1/4 F5:1/4 A5:1/4 B5:1 | E5:1/4 G#5:1/4 B5:1/4 D6:1/4 E6:1/4 D6:1/4 B5:1/4 G#5:1/4 E5:2",
+            "spiccato": "@0.62 " + join(gallop(bar) for bar in bars),
+            "celli": "@0.68 " + join(drive_332(bar, 36) for bar in bars),
+            "basses": "@0.7 " + join(held_bass(bar, 24) for bar in bars),
+            "strings": "@0.5 " + join(pad(bar) for bar in bars),
+            "timp": "@0.78 D3:1! r:3 | F2:1! r:3 | C3:1! r:3 | G2:1! r:3 | D3:1! r:3 | F2:1! r:3 | B2:1! r:3 | {E2:1/4}*12 E2:1!",
+            "perc": "@0.52 " + join(["bdrum:1 r:1 field_snare:1/2 field_snare:1/2 r:1"] * 7 + [FILL]),
+            **danger_parts(cross_chords, war=False),
+        },
+    }
+
+    thermal_chords = "C | G/B | Am | F | Dm | G | C F | G"
+    bars = bars_of(thermal_chords)
+    sunlit_thermal = {
+        "bars": 8, "key": "C major", "chords": thermal_chords,
+        "parts": {
+            "violins": "@0.88 E5:3~ G5:1/2 F5:1/2 | D5:3~ B4:1/2 C5:1/2 | C5:1 E5:1 A5:2~ | A5:1 G5:1/2 F5:1/2 C5:2 | "
+                       "D5:1 F5:1 A5:2~ | B5:1 A5:1/2 G5:1/2 D5:2 | E5:1 G5:1 C6:1 A5:1 | B5:2~ G5:1 D5:1",
+            "horns": "@0.62 C4:2 E4:2 | B3:2 D4:2 | C4:2 E4:2 | C4:2 F4:2 | A3:2 D4:2 | B3:2 D4:2 | C4:2 C4:2 | B3:2 D4:2",
+            "harp": "@0.62 " + join(harp_sweep(bar) for bar in bars),
+            "strings": "@0.6 " + join(pad(bar) for bar in bars),
+            "choir": "@0.56 " + join(pad(bar, 60) for bar in bars),
+            "celli": "@0.6 " + join(held_bass(bar, 36) for bar in bars),
+            "basses": "@0.6 " + join(held_bass(bar, 24) for bar in bars),
+            "bells": "@0.5 E6:2 r:2 | D6:2 r:2 | E6:2 r:2 | C6:2 r:2 | D6:2 r:2 | D6:2 r:2 | E6:2 r:2 | D6:2 r:2",
+            "timp": "@0.55 C3:1 r:3 | B2:1 r:3 | A2:1 r:3 | F2:1 r:3 | D3:1 r:3 | G2:1 r:3 | C3:1 r:1 F2:1 r:1 | {G2:1/4}*16",
+            "perc": "@0.55 cymbal:1 r:3 | r:4 | bdrum:1 r:3 | r:4 | bdrum:1 r:3 | r:4 | bdrum:1 r:3 | swell:4",
+            "x_tremolo": "@0.36 " + join(tremolo(bar) for bar in bars),
+        },
+    }
+
+    climb_chords = "G | A | F#7 | F#7"
+    climb = {
+        "bars": 4, "key": "B minor", "chords": climb_chords,
+        "parts": {
+            "trumpets": "@0.86 B4:1! D5:1 G5:2 | C#5:1! E5:1 A5:2 | A#4+C#5+F#5:1/2! r:1/2 A#4+C#5+F#5:1/2! r:1/2 C#5+E5+A#5:1/2! r:1/2 C#5+E5+A#5:1/2! r:1/2 | E5+F#5+C#6:1/2! E5+F#5+C#6:1/2 E5+F#5+C#6:1/2 E5+F#5+C#6:1/2 E5+F#5+C#6:2-",
+            "horns": "@0.8 G3+D4:4 | A3+E4:4 | F#3+C#4:4 | F#3+E4:4",
+            "bones": "@0.9 G2:1! G2:1 G2:1 B2:1 | A2:1! A2:1 C#3:1 E3:1 | F#2:1! A#2:1 C#3:1 E3:1 | F#3:1! E3:1/2 C#3:1/2 A#2:1 F#2:1!",
+            "spiccato": "@0.72 " + join(["{G4:1/4}*16", "{A4:1/4}*16", "{A#4:1/4}*16", "{C#5:1/4}*16"]),
+            "tuba": "@0.8 G1:4 | A1:4 | F#1:4 | F#1:4",
+            "basses": "@0.8 " + join(["{G1:1/2}*8", "{A1:1/2}*8", "{F#1:1/2}*8", "{F#1:1/2}*8"]),
+            "strings": "@0.62 G3+B3+D4:4 | A3+C#4+E4:4 | F#3+A#3+C#4:4 | F#3+A#3+E4:4",
+            "choir": "@0.6 D4+G4:4 | E4+A4:4 | F#4+C#5:4 | F#4+E5:4",
+            "timp": "@0.85 {G2:1/4}*16 | {A2:1/4}*16 | {F#2:1/4}*16 | {F#2:1/4}*12 F#2:1!",
+            "perc": "@0.7 swell:4 | snare_roll:4 | snare_roll:4 | " + FILL,
+            "war": "@0.75 taiko:1! r:3 | taiko:1! r:3 | taiko:1! taiko:1! taiko:1! taiko:1! | {taiko:1/2}*8",
+            "x_tremolo": "@0.5 B5:4 | C#6:4 | C#6:4 | F#6:4",
+        },
+    }
+
+    turnback_chords = "G | F | E7 | E7"
+    turnback = {
+        "bars": 4, "chords": turnback_chords,
+        "parts": {
+            "trumpets": "@0.95 B4+D5+G5:1/2! r:1/2 B4+D5+G5:1/2! D5+G5+B5:5/2- | C5+F5+A5:1/2! r:1/2 C5+F5+A5:1/2! A4+C5+F5:5/2- | B4+E5+G#5:1/2! r:1/2 B4+E5+G#5:1/2! r:1/2 B4+E5+G#5:1/2! r:1/2 B4+D5+G#5:1/2! r:1/2 | B4+E5+G#5:1! D5+E5+B5:3-",
+            "horns": "@0.85 G3+D4:4 | F3+C4:4 | E3+B3:4 | E3+D4:4",
+            "bones": "@0.9 G2+D3:1/2! r:1 G2+D3:1/2! r:1 G2+D3:1/2! r:1/2 | F2+C3:1/2! r:1 F2+C3:1/2! r:1 F2+C3:1/2! r:1/2 | E2+B2:1/2! r:1 E2+B2:1/2! r:1 E2+B2:1/2! r:1/2 | E2+B2+D3:1! E2+G#2+D3:3-",
+            "spiccato": "@0.7 " + join(runs(bar) for bar in bars_of(turnback_chords)),
+            "celli": "@0.8 " + join(drive_332(bar, 36) for bar in bars_of(turnback_chords)),
+            "basses": "@0.8 " + join(drive_332(bar, 24) for bar in bars_of(turnback_chords)),
+            "tuba": "@0.8 G1:4 | F1:4 | E1:4 | E1:4",
+            "strings": "@0.6 G3+B3+D4:4 | F3+A3+C4:4 | E3+G#3+B3:4 | E3+G#3+D4:4",
+            "choir": "@0.6 D4+G4:4 | C4+F4:4 | B3+E4:4 | D4+E4:4",
+            "timp": "@0.9 G2:1! r:3 | F2:1! r:3 | E2:1! r:3 | {E2:1/4}*12 E2:1!",
+            "perc": "@0.75 cymbal+bdrum:1! field_snare:1/2 field_snare:1/4 field_snare:1/4 bdrum:1/2 bdrum:1/2 field_snare:1 | " + BEAT + " | snare_roll:4 | " + FILL,
+            "war": "@0.78 " + WAR + " | " + WAR + " | {taiko:1/2}*8 | {taiko:1/2}*6 taiko:1!",
+            **danger_parts(turnback_chords, bones=False, war=False),
+        },
+    }
+
+    return {
+        "title": "Corsairs of the Jetstream", "bpm": 158, "meter": "4/4", "key": "A minor", "loop_from": 1,
+        "voices": voices,
+        "sections": {
+            "updraft": updraft,
+            "pursuit": pursuit,
+            "jetstream": jetstream(False),
+            "jetstream_big": jetstream(True),
+            "crosswind": crosswind,
+            "sunlit_thermal": sunlit_thermal,
+            "climb": climb,
+            "turnback": turnback,
+        },
+        "arrangement": ["updraft", "pursuit", "jetstream", "crosswind", "sunlit_thermal", "climb", {"section": "jetstream_big", "transpose": 2}, "turnback"],
+    }
+
+
+# ---- Song five: Broadside Over Aether. 174 BPM, D minor, rapid broadside cannonade. ----
+
+def broadside_over_aether():
+    voices = {
+        **TEMPEST_VOICES,
+        "trumpets": voice("orch_trumpets", 1.42, -0.14),
+        "horns": voice("orch_horns", 1.05, 0.3),
+        "bones": voice("orch_trombones", 1.02, -0.24),
+        "spiccato": voice("orch_spiccato", 1.25, -0.32),
+        "winds": voice("orch_winds", 0.82, 0.36),
+    }
+
+    salvo = {
+        "bars": 4, "chords": "A7 | Bb | A7 | A7",
+        "parts": {
+            "trumpets": "@0.92 A4:1/4! A4:1/4 A4:1/2 D5:1! F5:2~ | Bb4:1/4! Bb4:1/4 D5:1/2 F5:1! G5:2~ | E5:1! C#5:1/2 E5:1/2 A5:2~ | A4+C#5+E5:1/2! r:1/2 A4+C#5+G5:1/2! r:1/2 A4+E5+A5:2-",
+            "horns": "@0.85 A3+E4:4 | Bb3+F4:4 | A3+E4:2 A3+G4:2 | A3+C#4+G4:4",
+            "bones": "@0.88 A2+E3:4 | Bb2+F3:4 | A2+E3:2 A2+G3:2 | A2+E3:1/2! r:1/2 A2+E3:1/2! r:1/2 A2+G3:2-",
+            "tuba": "@0.86 A1:4 | Bb1:4 | A1:4 | A1:4",
+            "strings": "@0.65 A3+C#4+E4:4 | Bb3+D4+F4:4 | A3+C#4+G4:4 | A3+C#4+G4:4",
+            "timp": "@0.9 A2:1! r:3 | Bb2:1! r:3 | {A2:1/4}*16 | {A2:1/4}*12 A2:1!",
+            "perc": "@0.85 gong:1 r:3 | cymbal:1 r:3 | swell:4 | " + FILL,
+            "war": "@0.72 taiko:1! r:3 | taiko:1! r:3 | {taiko:1/2}*4 {taiko_hi:1/2}*4 | {taiko_hi:1/4}*8 taiko:2!",
+        },
+    }
+
+    riff_chords = "Dm | Dm | Bb | A | Dm | Dm | Gm Bb | A7"
+    riff = ("D3:1/2! r:1/4 D3:1/4 F3:1/2! r:1/4 F3:1/4 A3:1/2! G3:1/2 F3:1/2 E3:1/2 | "
+            "D3:1/2! F3:1/2 A3:1/2 F3:1/2 D3:1! r:1/2 A2:1/2 | "
+            "Bb2:1/2! r:1/4 Bb2:1/4 D3:1/2! r:1/4 D3:1/4 F3:1/2! E3:1/2 D3:1/2 C3:1/2 | "
+            "C#3:1/2! E3:1/2 A3:1/2 G3:1/2 E3:1! r:1/2 C#3:1/2 | "
+            "D3:1/2! r:1/4 D3:1/4 F3:1/2! r:1/4 F3:1/4 A3:1/2! Bb3:1/2 A3:1/2 G3:1/2 | "
+            "F3:1/2! G3:1/2 A3:1/2 F3:1/2 D3:1! F3:1/2 A3:1/2 | "
+            "G3:1! Bb3:1/2 G3:1/2 F3:1! D3:1/2 F3:1/2 | "
+            "E3:1! C#3:1/2 E3:1/2 A3:1! A2:1!")
+    bars = bars_of(riff_chords)
+    broadside_riff = {
+        "bars": 8, "chords": riff_chords,
+        "parts": {
+            "bones": "@0.92 " + riff,
+            "horns": "@0.74 " + octave_shift(riff, 1),
+            "spiccato": "@0.68 " + join(gallop(bar) for bar in bars),
+            "celli": "@0.78 " + join(drive_332(bar, 36) for bar in bars),
+            "basses": "@0.78 " + join(drive_332(bar, 24) for bar in bars),
+            "tuba": "@0.68 " + join(held_bass(bar, 24) for bar in bars),
+            "strings": "@0.44 " + join(pad(bar) for bar in bars),
+            "timp": "@0.84 D3:1! r:3 | r:2 D3:1/2 D3:1/2 D3:1! | Bb2:1! r:3 | {A2:1/4}*8 A2:2! | D3:1! r:3 | r:2 D3:1/2 D3:1/2 D3:1! | G2:1! r:1 Bb2:1! r:1 | {A2:1/4}*12 A2:1!",
+            "perc": "@0.62 " + join([BEAT] * 7 + [FILL]),
+            "war": "@0.72 " + join([WAR] * 7 + ["r:4"]),
+            **danger_parts(riff_chords),
+        },
+    }
+
+    def aether_charge(big):
+        chords = "Dm | Bb | F | C | Dm | Bb | Gm A7 | Dm A7"
+        bars = bars_of(chords)
+        melody = ("D5:1! A5:1/2 G5:1/2 F5:1! G5:1/2 A5:1/2 | Bb5:3/2! A5:1/2 F5:1 D5:1 | "
+                  "C5:1! F5:1/2 G5:1/2 A5:1! C6:1 | G5:2~ E5:1/2 G5:1/2 C6:1 | "
+                  "D6:1! C6:1/2 Bb5:1/2 A5:1! F5:1 | Bb5:3/2! A5:1/2 G5:1 F5:1 | "
+                  "G5:1 Bb5:1 A5:1 C#6:1 | D6:2~ A5:1 E5:1")
+        counter = ("F4:2 A4:2 | F4:2 D4:2 | A4:2 C5:2 | E4:2 G4:2 | "
+                   "F4:2 A4:2 | F4:2 Bb4:2 | Bb4:2 A4:2 | F4:2 G4:2")
+        parts = {
+            "trumpets": "@0.96 " + melody,
+            "horns": "@0.8 " + counter,
+            "bones": "@0.84 " + join(stabs_332(bar, 48) for bar in bars),
+            "winds": "@0.7 " + join(runs(bar, 72) for bar in bars),
+            "spiccato": "@0.68 " + join(runs(bar) for bar in bars),
+            "celli": "@0.8 " + join(drive_332(bar, 36) for bar in bars),
+            "basses": "@0.8 " + join(drive_332(bar, 24) for bar in bars),
+            "tuba": "@0.74 " + join(held_bass(bar, 24) for bar in bars),
+            "strings": "@0.5 " + join(pad(bar) for bar in bars),
+            "timp": "@0.86 D3:1! r:3 | Bb2:1! r:3 | F2:1! r:3 | C3:1! r:3 | D3:1! r:3 | Bb2:1! r:3 | G2:1! r:1 A2:1! r:1 | D3:1! r:2 A2:1/2 A2:1/2",
+            "perc": "@0.7 cymbal+bdrum:1! field_snare:1/2 field_snare:1/4 field_snare:1/4 bdrum:1/2 bdrum:1/2 field_snare:1 | " + join([BEAT] * 3) + " | cymbal+bdrum:1! field_snare:1/2 field_snare:1/4 field_snare:1/4 bdrum:1/2 bdrum:1/2 field_snare:1 | " + join([BEAT] * 2) + " | " + FILL,
+            "war": "@0.7 " + join([WAR] * 7 + ["r:4"]),
+            **danger_parts(chords),
+        }
+        if big:
+            parts["violins"] = "@0.84 " + octave_shift(melody, 1)
+            parts["choir"] = "@0.64 " + join(pad(bar, 60) for bar in bars)
+            parts["bells"] = "@0.6 D6:1 r:3 | Bb5:1 r:3 | F6:1 r:3 | E6:1 r:3 | D6:1 r:3 | Bb5:1 r:3 | G6:1 r:1 A5:1 r:1 | D6:1 r:3"
+        return {"bars": 8, "chords": chords, "parts": parts}
+
+    squall_chords = "Gm | Dm | Bb | F | Gm | Dm | Em7b5 | A7"
+    bars = bars_of(squall_chords)
+    squall = {
+        "bars": 8, "chords": squall_chords,
+        "parts": {
+            "horns": "@0.92 G4:3/2! Bb4:1/2 D5:2 | A4:1 F4:1/2 E4:1/2 D4:2 | F4:3/2! Bb4:1/2 D5:2 | C5:1 A4:1 F4:2 | "
+                     "G4:3/2! Bb4:1/2 D5:1 G5:1 | F5:1 D5:1/2 C5:1/2 A4:2 | Bb4:1 G4:1/2 Bb4:1/2 E5:2 | A4:1 C#5:1 E5:2-",
+            "trumpets": "@0.86 r:4 | r:2 D5+F5+A5:1/2! r:1/2 D5+F5+A5:1/2! r:1/2 | r:4 | r:2 C5+F5+A5:1/2! r:1/2 C5+F5+A5:1/2! r:1/2 | "
+                        "r:4 | r:2 D5+F5+A5:1/2! r:1/2 D5+F5+A5:1/2! r:1/2 | r:2 G4+Bb4+E5:1/2! r:1/2 G4+Bb4+E5:1/2! r:1/2 | A4+C#5+E5:1/2! r:1/2 A4+C#5+G5:1/2! r:1/2 A4+E5+A5:2-",
+            "winds": "@0.72 r:2 G5:1/4 Bb5:1/4 D6:1/4 G6:1/4 Bb6:1 | r:2 F5:1/4 A5:1/4 D6:1/4 F6:1/4 A6:1 | r:2 F5:1/4 Bb5:1/4 D6:1/4 F6:1/4 Bb6:1 | r:2 F5:1/4 A5:1/4 C6:1/4 F6:1/4 A6:1 | "
+                     "r:2 G5:1/4 Bb5:1/4 D6:1/4 G6:1/4 Bb6:1 | r:2 F5:1/4 A5:1/4 D6:1/4 F6:1/4 A6:1 | r:2 E5:1/4 G5:1/4 Bb5:1/4 D6:1/4 E6:1 | A5:1/4 C#6:1/4 E6:1/4 G6:1/4 A6:1/4 G6:1/4 E6:1/4 C#6:1/4 A5:2",
+            "spiccato": "@0.64 " + join(gallop(bar) for bar in bars),
+            "celli": "@0.7 " + join(drive_332(bar, 36) for bar in bars),
+            "basses": "@0.72 " + join(held_bass(bar, 24) for bar in bars),
+            "strings": "@0.5 " + join(pad(bar) for bar in bars),
+            "timp": "@0.8 G2:1! r:3 | D3:1! r:3 | Bb2:1! r:3 | F2:1! r:3 | G2:1! r:3 | D3:1! r:3 | E3:1! r:3 | {A2:1/4}*12 A2:1!",
+            "perc": "@0.54 " + join(["bdrum:1 r:1 field_snare:1/2 field_snare:1/2 r:1"] * 7 + [FILL]),
+            **danger_parts(squall_chords, war=False),
+        },
+    }
+
+    cloud_chords = "F | C/E | Dm | Bb | Gm | C | F Bb | C"
+    bars = bars_of(cloud_chords)
+    cloudbreak = {
+        "bars": 8, "key": "F major", "chords": cloud_chords,
+        "parts": {
+            "violins": "@0.88 A5:3~ C6:1/2 Bb5:1/2 | G5:3~ E5:1/2 F5:1/2 | F5:1 A5:1 D6:2~ | D6:1 C6:1/2 Bb5:1/2 F5:2 | "
+                       "G5:1 Bb5:1 D6:2~ | E6:1 D6:1/2 C6:1/2 G5:2 | A5:1 C6:1 F6:1 D6:1 | E6:2~ C6:1 G5:1",
+            "horns": "@0.62 F4:2 A4:2 | E4:2 G4:2 | F4:2 A4:2 | F4:2 Bb4:2 | D4:2 G4:2 | E4:2 G4:2 | F4:2 F4:2 | E4:2 G4:2",
+            "harp": "@0.62 " + join(harp_sweep(bar) for bar in bars),
+            "strings": "@0.6 " + join(pad(bar) for bar in bars),
+            "choir": "@0.58 " + join(pad(bar, 60) for bar in bars),
+            "celli": "@0.6 " + join(held_bass(bar, 36) for bar in bars),
+            "basses": "@0.6 " + join(held_bass(bar, 24) for bar in bars),
+            "bells": "@0.5 A6:2 r:2 | G6:2 r:2 | A6:2 r:2 | F6:2 r:2 | G6:2 r:2 | G6:2 r:2 | A6:2 r:2 | G6:2 r:2",
+            "timp": "@0.55 F2:1 r:3 | E2:1 r:3 | D3:1 r:3 | Bb2:1 r:3 | G2:1 r:3 | C3:1 r:3 | F2:1 r:1 Bb2:1 r:1 | {C3:1/4}*16",
+            "perc": "@0.55 cymbal:1 r:3 | r:4 | bdrum:1 r:3 | r:4 | bdrum:1 r:3 | r:4 | bdrum:1 r:3 | swell:4",
+            "x_tremolo": "@0.36 " + join(tremolo(bar) for bar in bars),
+        },
+    }
+
+    ascent_chords = "C | D | B7 | B7"
+    ascent = {
+        "bars": 4, "key": "E minor", "chords": ascent_chords,
+        "parts": {
+            "trumpets": "@0.88 E5:1! G5:1 C6:2 | F#5:1! A5:1 D6:2 | D#5+F#5+B5:1/2! r:1/2 D#5+F#5+B5:1/2! r:1/2 F#5+A5+D#6:1/2! r:1/2 F#5+A5+D#6:1/2! r:1/2 | A5+B5+F#6:1/2! A5+B5+F#6:1/2 A5+B5+F#6:1/2 A5+B5+F#6:1/2 A5+B5+F#6:2-",
+            "horns": "@0.82 C4+G4:4 | D4+A4:4 | B3+F#4:4 | B3+A4:4",
+            "bones": "@0.9 C3:1! C3:1 C3:1 E3:1 | D3:1! D3:1 F#3:1 A3:1 | B2:1! D#3:1 F#3:1 A3:1 | B3:1! A3:1/2 F#3:1/2 D#3:1 B2:1!",
+            "spiccato": "@0.72 " + join(["{C5:1/4}*16", "{D5:1/4}*16", "{D#5:1/4}*16", "{F#5:1/4}*16"]),
+            "tuba": "@0.82 C2:4 | D2:4 | B1:4 | B1:4",
+            "basses": "@0.82 " + join(["{C2:1/2}*8", "{D2:1/2}*8", "{B1:1/2}*8", "{B1:1/2}*8"]),
+            "strings": "@0.62 C4+E4+G4:4 | D4+F#4+A4:4 | B3+D#4+F#4:4 | B3+D#4+A4:4",
+            "choir": "@0.62 G4+C5:4 | A4+D5:4 | B4+F#5:4 | B4+A5:4",
+            "timp": "@0.86 {C3:1/4}*16 | {D3:1/4}*16 | {B2:1/4}*16 | {B2:1/4}*12 B2:1!",
+            "perc": "@0.72 swell:4 | snare_roll:4 | snare_roll:4 | " + FILL,
+            "war": "@0.76 taiko:1! r:3 | taiko:1! r:3 | taiko:1! taiko:1! taiko:1! taiko:1! | {taiko:1/2}*8",
+            "x_tremolo": "@0.5 E6:4 | F#6:4 | F#6:4 | B6:4",
+        },
+    }
+
+    rally_chords = "C | Bb | A7 | A7"
+    rally = {
+        "bars": 4, "chords": rally_chords,
+        "parts": {
+            "trumpets": "@0.96 E5+G5+C6:1/2! r:1/2 E5+G5+C6:1/2! G5+C6+E6:5/2- | F5+Bb5+D6:1/2! r:1/2 F5+Bb5+D6:1/2! D5+F5+Bb5:5/2- | E5+A5+C#6:1/2! r:1/2 E5+A5+C#6:1/2! r:1/2 E5+A5+C#6:1/2! r:1/2 E5+G5+C#6:1/2! r:1/2 | E5+A5+C#6:1! G5+A5+E6:3-",
+            "horns": "@0.86 C4+G4:4 | Bb3+F4:4 | A3+E4:4 | A3+G4:4",
+            "bones": "@0.9 C3+G3:1/2! r:1 C3+G3:1/2! r:1 C3+G3:1/2! r:1/2 | Bb2+F3:1/2! r:1 Bb2+F3:1/2! r:1 Bb2+F3:1/2! r:1/2 | A2+E3:1/2! r:1 A2+E3:1/2! r:1 A2+E3:1/2! r:1/2 | A2+E3+G3:1! A2+C#3+G3:3-",
+            "spiccato": "@0.72 " + join(runs(bar) for bar in bars_of(rally_chords)),
+            "celli": "@0.82 " + join(drive_332(bar, 36) for bar in bars_of(rally_chords)),
+            "basses": "@0.82 " + join(drive_332(bar, 24) for bar in bars_of(rally_chords)),
+            "tuba": "@0.82 C2:4 | Bb1:4 | A1:4 | A1:4",
+            "strings": "@0.62 C4+E4+G4:4 | Bb3+D4+F4:4 | A3+C#4+E4:4 | A3+C#4+G4:4",
+            "choir": "@0.62 G4+C5:4 | F4+Bb4:4 | E4+A4:4 | G4+A4:4",
+            "timp": "@0.92 C3:1! r:3 | Bb2:1! r:3 | A2:1! r:3 | {A2:1/4}*12 A2:1!",
+            "perc": "@0.76 cymbal+bdrum:1! field_snare:1/2 field_snare:1/4 field_snare:1/4 bdrum:1/2 bdrum:1/2 field_snare:1 | " + BEAT + " | snare_roll:4 | " + FILL,
+            "war": "@0.8 " + WAR + " | " + WAR + " | {taiko:1/2}*8 | {taiko:1/2}*6 taiko:1!",
+            **danger_parts(rally_chords, bones=False, war=False),
+        },
+    }
+
+    return {
+        "title": "Broadside Over Aether", "bpm": 174, "meter": "4/4", "key": "D minor", "loop_from": 1,
+        "voices": voices,
+        "sections": {
+            "salvo": salvo,
+            "broadside_riff": broadside_riff,
+            "aether_charge": aether_charge(False),
+            "aether_charge_big": aether_charge(True),
+            "squall": squall,
+            "cloudbreak": cloudbreak,
+            "ascent": ascent,
+            "rally": rally,
+        },
+        "arrangement": ["salvo", "broadside_riff", "aether_charge", "squall", "cloudbreak", "ascent", {"section": "aether_charge_big", "transpose": 2}, "rally"],
+    }
+
+
+def crown_of_the_shattered_sky():
+    """Act V high-altitude imperial dogfight: 170 BPM, E minor, radiant brass fanfare vs defiant pirate strings."""
+    voices = dict(TEMPEST_VOICES)
+    voices["choir"] = voice("orch_choir", 1.12, 0.0)
+    voices["bells"] = voice("bell", 0.78, 0.40)
+
+    intro_chords = "Em | C | D | B7"
+    intro = {
+        "bars": 4, "chords": intro_chords,
+        "parts": {
+            "trumpets": "@0.95 E5:1! B5:1/2 B5:1/2 G5:2~ | E5:1! G5:1/2 C6:1/2 G5:2~ | F#5:1! A5:1/2 D6:1/2 A5:2~ | F#5+A5+B5:1/2! r:1/2 F#5+A5+D#6:1/2! r:1/2 B5+D#6+F#6:2-",
+            "horns": "@0.88 E4+B4:4 | E4+C5:4 | F#4+A4:4 | D#4+A4+B4:4",
+            "bones": "@0.92 E3+B3:1/2! r:1 E3+B3:1/2! r:2 | C3+G3:1/2! r:1 C3+G3:1/2! r:2 | D3+A3:1/2! r:1 D3+A3:1/2! r:2 | B2+F#3+A3:1/2! B2+F#3+A3:1/2 B2+D#3+A3:1/2! B2+D#3+A3:1/2 B2+F#3+B3:2-",
+            "tuba": "@0.9 E1:4 | C2:4 | D2:4 | B1:4",
+            "spiccato": "@0.72 {B4:1/4}*16 | {C5:1/4}*16 | {D5:1/4}*16 | {D#5:1/4}*16",
+            "strings": "@0.68 E4+G4+B4:4 | E4+G4+C5:4 | F#4+A4+D5:4 | D#4+F#4+B4:4",
+            "choir": "@0.72 E4+G4+B4:4 | E4+G4+C5:4 | F#4+A4+D5:4 | D#4+F#4+B4:4",
+            "bells": "@0.68 E6:2 r:2 | G6:2 r:2 | A6:2 r:2 | B5:2 r:2",
+            "timp": "@0.95 E3:1! r:3 | C3:1! r:3 | D3:1! r:3 | {B2:1/4}*12 B2:1!",
+            "perc": "@0.86 gong+bdrum:1! r:3 | cymbal+bdrum:1! r:3 | snare_roll:4 | " + FILL,
+            "war": "@0.8 taiko:1! r:3 | taiko:1! r:3 | {taiko:1/2}*8 | {taiko_hi:1/4}*8 taiko:2!",
+        },
+    }
+
+    charge_chords = "Em | Em | C | B7 | Am | D | C | B7"
+    bars = bars_of(charge_chords)
+    riff = ("E3:1/2! E3:1/4 G3:1/4 B3:1/2! D4:1/2 E4:1/2! D4:1/2 B3:1/2 G3:1/2 | "
+            "F#3:1/2! E3:1/2 B2:1! r:1/2 B2:1/2 C3:1/2 D#3:1/2 | "
+            "C3:1/2! C3:1/4 E3:1/4 G3:1/2! B3:1/2 C4:1/2! B3:1/2 G3:1/2 E3:1/2 | "
+            "F#3:1/2! D#3:1/2 B2:1! r:1/2 D#3:1/2 F#3:1/2 B3:1/2 | "
+            "A3:1/2! A3:1/4 C4:1/4 E4:1/2! G4:1/2 E4:1/2! D4:1/2 C4:1/2 B3:1/2 | "
+            "D4:1/2! A3:1/2 F#3:1/2 D3:1/2 D4:1! A3:1/2 F#3:1/2 | "
+            "C4:1! G3:1/2 E3:1/2 C3:1 E3:1 | F#3:1/2! D#3:1/2 B2:1/2 D#3:1/2 F#3:1! B2:1!")
+    charge = {
+        "bars": 8, "chords": charge_chords,
+        "parts": {
+            "bones": "@0.94 " + riff,
+            "horns": "@0.78 " + octave_shift(riff, 1),
+            "spiccato": "@0.72 " + join(runs(bar) for bar in bars),
+            "celli": "@0.82 " + join(drive_332(bar, 40) for bar in bars),
+            "basses": "@0.82 " + join(drive_332(bar, 28) for bar in bars),
+            "tuba": "@0.72 " + join(held_bass(bar, 28) for bar in bars),
+            "strings": "@0.52 " + join(pad(bar) for bar in bars),
+            "choir": "@0.55 " + join(pad(bar, 64) for bar in bars),
+            "timp": "@0.88 E3:1! r:3 | r:2 E3:1/2 E3:1/2 E3:1! | C3:1! r:3 | {B2:1/4}*8 B2:2! | A2:1! r:3 | D3:1! r:3 | C3:1! r:3 | {B2:1/4}*12 B2:1!",
+            "perc": "@0.68 " + join([BEAT.replace("bdrum:1", "cymbal+bdrum:1!", 1)] + [BEAT] * 6 + [FILL]),
+            "war": "@0.78 " + join([WAR] * 7 + ["{taiko:1/2}*6 taiko:1!"]),
+            **danger_parts(charge_chords),
+        },
+    }
+
+    def sky_anthem(big):
+        chords = "Em | C | G | D | Em | C | Am B7 | Em B7"
+        bars = bars_of(chords)
+        melody = ("E5:1! B5:1/2 B5:1/2 E6:1 D6:1/2 B5:1/2 | C6:3/2! G5:1/2 E5:1/2 G5:1/2 C6:1 | "
+                  "B5:1! G5:1/2 B5:1/2 D6:1 B5:1/2 G5:1/2 | A5:2~ F#5:1/2 G5:1/2 A5:1/2 F#5:1/2 | "
+                  "E5:1! B5:1/2 B5:1/2 E6:1 F#6:1/2 G6:1/2 | E6:3/2! C6:1/2 G5:1/2 C6:1/2 E6:1 | "
+                  "A5:1/2 C6:1/2 E6:1/2 C6:1/2 B5:1! D#6:1 | E6:3/2! B5:1/2 F#5:1 B5:1")
+        counter = ("G4:2 B4:2 | G4:2 C5:2 | B4:2 D5:2 | A4:2 F#4:2 | G4:2 B4:2 | G4:2 C5:2 | A4:2 B4:2 | G4:2 F#4:2")
+        parts = {
+            "trumpets": "@0.98 " + melody,
+            "horns": "@0.82 " + counter,
+            "bones": "@0.86 " + join(stabs_332(bar, 52) for bar in bars),
+            "winds": "@0.74 " + join(runs(bar, 76) for bar in bars),
+            "spiccato": "@0.72 " + join(gallop(bar) for bar in bars),
+            "celli": "@0.84 " + join(drive_332(bar, 40) for bar in bars),
+            "basses": "@0.84 " + join(drive_332(bar, 28) for bar in bars),
+            "tuba": "@0.78 " + join(held_bass(bar, 28) for bar in bars),
+            "strings": "@0.55 " + join(pad(bar) for bar in bars),
+            "choir": "@0.68 " + join(pad(bar, 64) for bar in bars),
+            "timp": "@0.9 E3:1! r:3 | C3:1! r:3 | G2:1! r:3 | D3:1! r:3 | E3:1! r:3 | C3:1! r:3 | A2:1! r:1 B2:1! r:1 | E3:1! r:1 {B2:1/4}*8",
+            "perc": "@0.75 " + join([BEAT.replace("bdrum:1", "cymbal+bdrum:1!", 1)] + [BEAT] * 6 + [FILL]),
+            "war": "@0.78 " + join([WAR] * 7 + ["{taiko:1/2}*8"]),
+            **danger_parts(chords),
+        }
+        if big:
+            parts["violins"] = "@0.90 " + octave_shift(melody, 1)
+            parts["bells"] = "@0.66 E6:1 r:3 | C6:1 r:3 | G6:1 r:3 | A6:1 r:3 | E6:1 r:3 | C6:1 r:3 | A6:1 r:1 B6:1 r:1 | E6:1 r:3"
+        return {"bars": 8, "chords": chords, "parts": parts}
+
+    turn_chords = "C | D | B7 | B7"
+    bars = bars_of(turn_chords)
+    turn = {
+        "bars": 4, "chords": turn_chords,
+        "parts": {
+            "trumpets": "@0.98 E5+G5+C6:1/2! r:1/2 E5+G5+C6:1/2! G5+C6+E6:5/2- | F#5+A5+D6:1/2! r:1/2 F#5+A5+D6:1/2! D5+F#5+A5:5/2- | "
+                        "F#5+B5+D#6:1/2! r:1/2 F#5+B5+D#6:1/2! r:1/2 F#5+A5+B5:1/2! r:1/2 F#5+A5+D#6:1/2! r:1/2 | F#5+B5+D#6:1! A5+B5+F#6:3-",
+            "horns": "@0.88 C4+G4:4 | D4+A4:4 | B3+F#4:4 | B3+A4:4",
+            "bones": "@0.92 C3+G3:1/2! r:1 C3+G3:1/2! r:2 | D3+A3:1/2! r:1 D3+A3:1/2! r:2 | B2+F#3:1/2! r:1 B2+F#3:1/2! r:2 | B2+F#3+A3:1! B2+D#3+A3:3-",
+            "spiccato": "@0.74 " + join(runs(bar) for bar in bars),
+            "celli": "@0.84 " + join(drive_332(bar, 40) for bar in bars),
+            "basses": "@0.84 " + join(drive_332(bar, 28) for bar in bars),
+            "tuba": "@0.84 C2:4 | D2:4 | B1:4 | B1:4",
+            "strings": "@0.62 C4+E4+G4:4 | D4+F#4+A4:4 | B3+D#4+F#4:4 | B3+D#4+A4:4",
+            "choir": "@0.68 G4+C5:4 | A4+D5:4 | F#4+B4:4 | A4+B4:4",
+            "timp": "@0.95 C3:1! r:3 | D3:1! r:3 | B2:1! r:3 | {B2:1/4}*12 B2:1!",
+            "perc": "@0.8 " + join([BEAT.replace("bdrum:1", "cymbal+bdrum:1!", 1), BEAT, "snare_roll:4", FILL]),
+            "war": "@0.82 " + join([WAR, WAR, "{taiko:1/2}*8", "{taiko:1/2}*6 taiko:1!"]),
+            **danger_parts(turn_chords),
+        },
+    }
+
+    return {
+        "title": "Crown of the Shattered Sky", "bpm": 170, "meter": "4/4", "key": "E minor", "loop_from": 1,
+        "voices": voices,
+        "sections": {
+            "intro": intro,
+            "charge": charge,
+            "anthem": sky_anthem(False),
+            "anthem_big": sky_anthem(True),
+            "turn": turn,
+        },
+        "arrangement": ["intro", "charge", "anthem", {"section": "anthem_big", "transpose": 2}, "turn"],
+    }
+
+
 def main():
-    for slug, song in (("wings_of_the_tempest", tempest()), ("gauntlet_of_thunderheads", thunderheads()), ("wrath_of_the_sovereign", sovereign_wrath()), ("defeat_lament", defeat())):
+    for slug, song in (
+        ("wings_of_the_tempest", tempest()),
+        ("gauntlet_of_thunderheads", thunderheads()),
+        ("wrath_of_the_sovereign", sovereign_wrath()),
+        ("corsairs_of_the_jetstream", corsairs_of_the_jetstream()),
+        ("broadside_over_aether", broadside_over_aether()),
+        ("crown_of_the_shattered_sky", crown_of_the_shattered_sky()),
+        ("defeat_lament", defeat()),
+    ):
         (HERE / f"{slug}.json").write_text(json.dumps(song, indent=2) + "\n", encoding="utf-8")
         print("wrote", slug)
 
