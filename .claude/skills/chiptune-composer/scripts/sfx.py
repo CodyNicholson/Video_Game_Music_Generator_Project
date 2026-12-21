@@ -927,6 +927,129 @@ def WaterSplash():
     return wide(slap + spray + drops, rng, 8.0)
 
 
+@effect
+def FrostCast():
+    """Shimmering high crystalline chime tones with a crisp icy crackle sweep."""
+    rng = rng_for("frostcast")
+    t = clock(0.65)
+    chime = metal(t, (1568.0, 2093.0, 2637.0, 3520.0), 0.22, 0.9) * rise(t, 0.015)
+    shimmer = np.zeros(len(t))
+    for k, freq in enumerate((1760.0, 2349.0, 3136.0, 4186.0)):
+        start = 0.04 + k * 0.055
+        tail = t[: len(t) - int(start * SR)]
+        at(shimmer, start, np.sin(TWO_PI * freq * tail) * rise(tail, 0.006) * decay(tail, 0.16), 0.32)
+    crackle_air = band(white(len(t), rng), 2600.0, 9000.0) * swell(t, 0.14) * 0.85
+    ice_snap = high(white(len(t), rng), 3800.0) * decay(t, 0.045, 0.02) * 0.55
+    return wide(chime + shimmer + crackle_air + ice_snap, rng, 11.0)
+
+
+@effect
+def GravityImplode():
+    """Reverse sub-bass pull-in sweep collapsing into a heavy low gravity thump."""
+    rng = rng_for("gravityimplode")
+    t = clock(0.85)
+    pull_env = rise(t, 0.36) * np.where(t < 0.38, (t / 0.38) ** 2, np.exp(-(t - 0.38) / 0.05))
+    pull_freq = 320.0 * np.exp(-t / 0.22) + 42.0
+    pull = sweep(pull_freq) * pull_env * 1.4
+    whoosh = band(white(len(t), rng), 180.0, 1600.0) * pull_env * 1.1
+    hit_t = np.maximum(t - 0.38, 0.0)
+    impact = (sweep(92.0 * np.exp(-hit_t / 0.045) + 34.0) * decay(hit_t, 0.28) * 1.9
+              + low(white(len(t), rng), 520.0) * decay(t, 0.16, 0.38) * 1.5
+              + metal(hit_t, (110.0, 165.0, 222.0), 0.18, 0.5) * (t >= 0.38))
+    impact *= (t >= 0.38)
+    return wide(pull + whoosh + impact, rng, 12.0)
+
+
+@effect
+def SoulDrain():
+    """Eerie descending minor triad hum under a rising airy crimson-violet siphon tone."""
+    rng = rng_for("souldrain")
+    t = clock(0.8)
+    env = swell(t, 0.24)
+    hum = (np.sin(TWO_PI * (220.0 * (1.0 - 0.18 * t)) * t) * 0.5
+           + np.sin(TWO_PI * (261.63 * (1.0 - 0.16 * t)) * t) * 0.4
+           + np.sin(TWO_PI * (329.63 * (1.0 - 0.20 * t)) * t) * 0.35) * env
+    siphon_freq = 280.0 + 620.0 * (t / t[-1]) ** 1.4 + 28.0 * np.sin(TWO_PI * 14.0 * t)
+    siphon = sweep(siphon_freq) * swell(t, 0.52) * 0.65
+    airy = band(white(len(t), rng), 900.0, 4600.0) * swell(t, 0.48) * 0.75
+    return wide(hum + siphon + airy, rng, 13.0)
+
+
+@effect
+def PrismBeam():
+    """Bright harmonic glass refraction chord bursting into a radiant solar beam rush."""
+    rng = rng_for("prismbeam")
+    t = clock(0.75)
+    chord_freqs = (523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98)
+    chord = np.zeros(len(t))
+    for k, f in enumerate(chord_freqs):
+        chord += np.sin(TWO_PI * f * t) * rise(t, 0.015 + k * 0.008) * decay(t, 0.34 - k * 0.02) * 0.28
+    sparkle = metal(t, (2093.0, 2637.0, 3136.0, 4186.0), 0.18, 0.55) * rise(t, 0.01)
+    rush = band(white(len(t), rng), 1100.0, 7200.0) * swell(t, 0.12) * 1.1
+    body = sweep(440.0 * np.exp(-t / 0.18) + 220.0) * decay(t, 0.22) * 0.45
+    return wide(chord + sparkle + rush + body, rng, 10.0)
+
+
+@effect
+def AcidSizzle():
+    """Wet splash transient followed by bubbling filtered noise and high corrosive hiss."""
+    rng = rng_for("acidsizzle")
+    t = clock(0.75)
+    splash = low(white(len(t), rng), 2100.0) * rise(t, 0.006) * decay(t, 0.11) * 1.6
+    hiss = band(white(len(t), rng), 3200.0, 9500.0) * rise(t, 0.02) * decay(t, 0.34) * 1.1
+    bubbles = np.zeros(len(t))
+    for _ in range(18):
+        start = rng.uniform(0.03, 0.62)
+        tail = t[: len(t) - int(start * SR)]
+        f0 = rng.uniform(420.0, 1450.0)
+        at(bubbles, start, sweep(f0 * (1.0 + 1.15 * (1.0 - np.exp(-tail / 0.02)))) * decay(tail, 0.028), rng.uniform(0.2, 0.42))
+    return wide(splash + hiss + bubbles, rng, 9.0)
+
+
+@effect
+def LanceDrill():
+    """Rapid corkscrew air-whir with pitch-modulated noise and a sharp metallic pierce."""
+    rng = rng_for("lancedrill")
+    t = clock(0.65)
+    spin_rate = 18.0 + 26.0 * (t / t[-1])
+    whir_mod = 0.5 + 0.5 * np.sin(TWO_PI * np.cumsum(spin_rate) / SR)
+    whir = band(white(len(t), rng), 450.0, 3800.0) * (0.45 + 0.75 * whir_mod) * swell(t, 0.22) * 1.4
+    drill_tone = sweep(360.0 + 520.0 * (t / t[-1]) + 140.0 * np.sin(TWO_PI * 28.0 * t)) * swell(t, 0.25) * 0.45
+    pierce = (metal(t, (980.0, 1920.0, 3140.0), 0.14, 0.85) * rise(t, 0.005)
+              + high(white(len(t), rng), 2600.0) * decay(t, 0.055) * 0.9)
+    return wide(whir + drill_tone + pierce, rng, 7.0)
+
+
+@effect
+def RicochetPing():
+    """Crisp metallic twang and fast downward/upward pitch-bent ricochet whistle."""
+    rng = rng_for("ricochetping")
+    t = clock(0.4)
+    ping = metal(t, (1480.0, 2960.0, 4120.0), 0.09, 0.9) * rise(t, 0.002)
+    whistle_freq = 2850.0 * np.exp(-t / 0.09) + 640.0 + 980.0 * np.exp(-((t - 0.12) / 0.055) ** 2)
+    whistle = sweep(whistle_freq) * rise(t, 0.003) * decay(t, 0.11) * 0.85
+    zip_air = band(white(len(t), rng), 1800.0, 6800.0) * decay(t, 0.06) * 0.65
+    return wide(ping + whistle + zip_air, rng, 6.0)
+
+
+@effect
+def PurifyChime():
+    """Warm ascending harp/bell cleansing arpeggio with gentle airy shimmer."""
+    rng = rng_for("purifychime")
+    t = clock(0.85)
+    notes = (523.25, 659.25, 783.99, 1046.5, 1318.5)
+    arp = np.zeros(len(t))
+    for k, f in enumerate(notes):
+        start = k * 0.075
+        tail = t[: len(t) - int(start * SR)]
+        tone = (np.sin(TWO_PI * f * tail) * 0.65
+                + np.sin(TWO_PI * f * 2.0 * tail) * 0.25 * decay(tail, 0.16)
+                + np.sin(TWO_PI * f * 3.0 * tail) * 0.12 * decay(tail, 0.09))
+        at(arp, start, tone * rise(tail, 0.008) * decay(tail, 0.34), 0.52)
+    shimmer = band(white(len(t), rng), 3400.0, 9600.0) * swell(t, 0.34) * 0.42
+    return wide(arp + shimmer, rng, 12.0)
+
+
 def check(name, signal):
     """What a person would notice first: clipping, silence and clicks at either end."""
     problems = []
