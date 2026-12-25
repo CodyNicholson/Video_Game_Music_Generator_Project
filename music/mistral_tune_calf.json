@@ -1,0 +1,135 @@
+{
+  "title": "Mistral's Tune (Whale Calf)",
+  "bpm": 96,
+  "meter": "4/4",
+  "key": "E minor",
+  "loop": false,
+  "voices": {
+    "calf": {
+      "instrument": "whistle",
+      "gain": 1.0,
+      "pan": -0.1,
+      "reverb": 0.5,
+      "echo": 0.25,
+      "layer": "calf",
+      "params": {
+        "attack": 0.05,
+        "decay": 0.3,
+        "sustain": 0.9,
+        "release": 0.45,
+        "gate": 1.0,
+        "breath": 0.008,
+        "vibrato_cents": 15,
+        "vibrato_rate": 4.4,
+        "vibrato_delay": 0.4,
+        "scoop_cents": 420,
+        "scoop_time": 0.17,
+        "fall_cents": 700
+      }
+    },
+    "body": {
+      "instrument": "whistle",
+      "gain": 0.45,
+      "pan": 0.1,
+      "reverb": 0.6,
+      "octave": -1,
+      "layer": "calf",
+      "params": {
+        "attack": 0.05,
+        "decay": 0.3,
+        "sustain": 0.9,
+        "release": 0.45,
+        "gate": 1.0,
+        "breath": 0.008,
+        "vibrato_cents": 15,
+        "vibrato_rate": 4.4,
+        "vibrato_delay": 0.4,
+        "scoop_cents": 420,
+        "scoop_time": 0.17,
+        "fall_cents": 700,
+        "osc": "tri",
+        "cutoff": 1600,
+        "range": [
+          48,
+          100
+        ]
+      }
+    },
+    "choir": {
+      "instrument": "orch_choir",
+      "gain": 2.4,
+      "pan": 0.0,
+      "layer": "deep"
+    },
+    "tremolo": {
+      "instrument": "orch_tremolo",
+      "gain": 2.6,
+      "pan": 0.3,
+      "layer": "deep"
+    },
+    "harp": {
+      "instrument": "harp",
+      "gain": 0.8,
+      "pan": -0.35,
+      "layer": "deep"
+    },
+    "basses": {
+      "instrument": "orch_basses",
+      "gain": 1.1,
+      "pan": 0.0,
+      "layer": "deep"
+    },
+    "drum": {
+      "instrument": "drums",
+      "gain": 0.9,
+      "pan": 0.0,
+      "layer": "deep"
+    }
+  },
+  "sections": {
+    "call": {
+      "bars": 2,
+      "chords": "Em | C",
+      "parts": {
+        "calf": "@0.70 D5:3/2^ B5:1/2^ A5:1^ E5:1^& | E5:3/2 G5:5/2^~",
+        "body": "@0.65 D5:3/2^ B5:1/2^ A5:1^ E5:1^& | E5:3/2 G5:5/2^~",
+        "choir": "@0.50 G3+B3+E4:4 | G3+C4+E4:4",
+        "tremolo": "@0.50 B5:4 | C6:4",
+        "harp": "@0.50 E3:1/4 G3:1/4 B3:1/4 E4:1/4 G4:1/4 B4:1/4 E5:1/4 B4:1/4 E3:1/4 G3:1/4 B3:1/4 E4:1/4 G4:1/4 B4:1/4 E5:1/4 B4:1/4 | E3:1/4 G3:1/4 C4:1/4 E4:1/4 G4:1/4 C5:1/4 E5:1/4 C5:1/4 E3:1/4 G3:1/4 C4:1/4 E4:1/4 G4:1/4 C5:1/4 E5:1/4 C5:1/4",
+        "basses": "@0.50 E1:4 | C2:4",
+        "drum": "@0.50 bdrum:1! r:1/2 bdrum:1/2 r:2 | bdrum:1! r:1 swell:2"
+      }
+    },
+    "play": {
+      "bars": 2,
+      "chords": "Am | B7",
+      "parts": {
+        "calf": "@0.82 E5:1/2^ C6:1/2^ E6:1^ C6:1/2 A5:3/2v | F#5:1/2^ B5:1/2^ D#6:1^ F#6:2^v",
+        "body": "@0.77 E5:1/2^ C6:1/2^ E6:1^ C6:1/2 A5:3/2 | F#5:1/2^ B5:1/2^ D#6:1^ F#6:2^",
+        "choir": "@0.62 A3+C4+E4:4 | A3+B3+Eb4+F#4:4",
+        "tremolo": "@0.62 C6:4 | D#6:4",
+        "harp": "@0.62 E3:1/4 A3:1/4 C4:1/4 E4:1/4 A4:1/4 C5:1/4 E5:1/4 C5:1/4 E3:1/4 A3:1/4 C4:1/4 E4:1/4 A4:1/4 C5:1/4 E5:1/4 C5:1/4 | F#3:1/4 A3:1/4 B3:1/4 F#4:1/4 A4:1/4 B4:1/4 F#5:1/4 B4:1/4 F#3:1/4 A3:1/4 B3:1/4 F#4:1/4 A4:1/4 B4:1/4 F#5:1/4 B4:1/4",
+        "basses": "@0.62 A1:4 | B1:4",
+        "drum": "@0.62 bdrum:1! r:1/2 bdrum:1/2 r:2 | bdrum:1! r:1 swell:2"
+      }
+    },
+    "leap": {
+      "bars": 3,
+      "chords": "Em | C | G",
+      "parts": {
+        "calf": "@1.00 D5:3/2^ B5:1/2^ A5:1^ E5:1^& | E5:3/2 G5:5/2^~ | G5:1^ D6:1^ G6:2^~",
+        "body": "@0.95 D5:3/2^ B5:1/2^ A5:1^ E5:1^& | E5:3/2 G5:5/2^~ | G5:1^ D6:1^ G6:2^~",
+        "choir": "@0.80 G3+B3+E4:4 | G3+C4+E4:4 | G3+B3+D4:4",
+        "tremolo": "@0.80 E6:4 | E6:4 | D6:4",
+        "harp": "@0.80 E3:1/4 G3:1/4 B3:1/4 E4:1/4 G4:1/4 B4:1/4 E5:1/4 B4:1/4 E3:1/4 G3:1/4 B3:1/4 E4:1/4 G4:1/4 B4:1/4 E5:1/4 B4:1/4 | E3:1/4 G3:1/4 C4:1/4 E4:1/4 G4:1/4 C5:1/4 E5:1/4 C5:1/4 E3:1/4 G3:1/4 C4:1/4 E4:1/4 G4:1/4 C5:1/4 E5:1/4 C5:1/4 | G3:1/4 B3:1/4 D4:1/4 G4:1/4 B4:1/4 D5:1/4 G5:1/4 D5:1/4 G3:1/4 B3:1/4 D4:1/4 G4:1/4 B4:1/4 D5:1/4 G5:1/4 D5:1/4",
+        "basses": "@0.80 E1:4 | C2:4 | G1:4",
+        "drum": "@0.80 bdrum:1! r:1/2 bdrum:1/2 r:2 | bdrum:1! r:1/2 bdrum:1/2 r:2 | bdrum+gong:1! r:3"
+      }
+    }
+  },
+  "arrangement": [
+    "call",
+    "play",
+    "leap"
+  ]
+}

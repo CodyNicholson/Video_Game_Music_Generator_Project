@@ -1,0 +1,55 @@
+{
+  "title": "The Floor Drops",
+  "bpm": 88,
+  "meter": "4/4",
+  "key": "D minor",
+  "loop": false,
+  "voices": {
+    "bones": {
+      "instrument": "orch_trombones",
+      "gain": 1.25,
+      "pan": 0.0,
+      "reverb": 0.45
+    },
+    "trumpets": {
+      "instrument": "orch_trumpets",
+      "gain": 0.92,
+      "pan": 0.22,
+      "reverb": 0.4
+    },
+    "basses": {
+      "instrument": "orch_basses",
+      "gain": 1.0,
+      "pan": -0.1,
+      "reverb": 0.38
+    },
+    "choir": {
+      "instrument": "orch_choir",
+      "gain": 0.85,
+      "pan": 0.0,
+      "reverb": 0.52
+    },
+    "timp": {
+      "instrument": "timpani",
+      "gain": 0.95,
+      "pan": 0.0,
+      "reverb": 0.4
+    }
+  },
+  "sections": {
+    "drop": {
+      "bars": 4,
+      "chords": "Dm | Eb | A | Dm",
+      "parts": {
+        "bones": "@0.95 D3:2! Eb3:2 | C3:2 A2:2 | A2:4! | D3:4~",
+        "trumpets": "@0.72 r:4 | Eb4:2 C4:2 | E4:2 C#4:2 | D4:4~",
+        "basses": "@0.86 D2:4! | Eb2:4 | A1:4! | D2:4~",
+        "choir": "@0.72 D3+F3+A3:4 | Eb3+G3+Bb3:4 | E3+A3+Db4:4 | D3+F3+A3:4",
+        "timp": "@0.90 D2:1! r:3 | Eb2:1! r:3 | {A2:1/4}*16 | D2:1! r:3"
+      }
+    }
+  },
+  "arrangement": [
+    "drop"
+  ]
+}

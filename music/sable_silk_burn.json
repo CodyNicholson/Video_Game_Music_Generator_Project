@@ -1,0 +1,82 @@
+{
+  "title": "Burning Silk",
+  "bpm": 92,
+  "meter": "4/4",
+  "key": "D minor",
+  "loop": false,
+  "voices": {
+    "strings": {
+      "instrument": "orch_strings",
+      "gain": 1.15,
+      "pan": 0.0,
+      "reverb": 0.45
+    },
+    "tremolo": {
+      "instrument": "orch_tremolo",
+      "gain": 1.05,
+      "pan": -0.25,
+      "reverb": 0.45
+    },
+    "celli": {
+      "instrument": "orch_celli",
+      "gain": 0.95,
+      "pan": 0.18,
+      "reverb": 0.4
+    },
+    "basses": {
+      "instrument": "orch_basses",
+      "gain": 0.85,
+      "pan": -0.1,
+      "reverb": 0.4
+    },
+    "choir": {
+      "instrument": "orch_choir",
+      "gain": 0.85,
+      "pan": 0.0,
+      "reverb": 0.5
+    },
+    "harp": {
+      "instrument": "harp",
+      "gain": 0.92,
+      "pan": 0.12,
+      "reverb": 0.45
+    },
+    "timp": {
+      "instrument": "timpani",
+      "gain": 0.68,
+      "pan": 0.0,
+      "reverb": 0.35
+    }
+  },
+  "sections": {
+    "smoke": {
+      "bars": 4,
+      "chords": "Dm | Bb | Gm | A7",
+      "parts": {
+        "strings": "@0.62 D3+F3+A3:4 | D3+F3+Bb3:4 | D3+G3+Bb3:4 | E3+G3+A3+Db4:4",
+        "tremolo": "@0.58 A5:4 | Bb5:4 | G5:4 | A5:4",
+        "celli": "@0.78 D3:4 | Bb2:4 | G2:4 | A2:4",
+        "basses": "@0.72 D2:4 | Bb2:4 | G2:4 | A2:4",
+        "harp": "@0.72 D5:1 A4:1 F5:3/2 E5:1/2 | C#5:2 D5:2 | r:4 | r:4",
+        "timp": "@0.55 D2:1! r:3 | r:4 | G2:1! r:3 | r:4"
+      }
+    },
+    "ash": {
+      "bars": 4,
+      "chords": "Dm | Gm | A7 | Dm",
+      "parts": {
+        "strings": "@0.72 D3+F3+A3:4 | D3+G3+Bb3:4 | E3+G3+A3+Db4:4 | D3+F3+A3:4",
+        "tremolo": "@0.66 A5:4 | Bb5:4 | C#6:4 | D5:4",
+        "choir": "@0.62 A3+D4+F4:4 | G3+Bb3+D4:4 | G3+A3+Db4+E4:4 | A3+D4+F4:4",
+        "celli": "@0.82 D3:2! F3:2 | G3:2 Bb3:2 | A3:4! | D3:4~",
+        "basses": "@0.78 D2:4 | G2:4 | A2:4 | D2:4!",
+        "harp": "@0.76 D5:3/2! A4:1/2 F5:1 E5:1 | C#5:3/2! D5:5/2~ | A4:1 C#5:1 E5:2 | D5:4~",
+        "timp": "@0.68 D2:1! r:3 | r:4 | {A2:1/4}*16 | D2:1! r:3"
+      }
+    }
+  },
+  "arrangement": [
+    "smoke",
+    "ash"
+  ]
+}

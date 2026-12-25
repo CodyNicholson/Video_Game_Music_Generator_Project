@@ -1,0 +1,90 @@
+{
+  "title": "Mistral's Tune (Hummed)",
+  "bpm": 126,
+  "meter": "4/4",
+  "key": "E minor",
+  "loop": false,
+  "voices": {
+    "hum": {
+      "instrument": "orch_choir",
+      "gain": 1.25,
+      "pan": 0.0,
+      "reverb": 0.14,
+      "layer": "hum",
+      "params": {
+        "unison": 1,
+        "spread": 0.0,
+        "detune": 0.0,
+        "attack": 0.05,
+        "release": 0.12,
+        "gate": 0.95,
+        "cutoff": 1100,
+        "body": [
+          [
+            270,
+            7.0,
+            0.8
+          ],
+          [
+            1000,
+            4.0,
+            0.6
+          ]
+        ],
+        "breath": 0.012,
+        "breath_clock": 9000,
+        "drift_cents": 8,
+        "vibrato_cents": 15,
+        "vibrato_rate": 5.3,
+        "vibrato_delay": 0.28,
+        "scoop_cents": 130,
+        "scoop_time": 0.12,
+        "level": 0.5
+      }
+    },
+    "guitar": {
+      "instrument": "guitar",
+      "gain": 0.6,
+      "pan": 0.25,
+      "layer": "band"
+    },
+    "bass": {
+      "instrument": "upright",
+      "gain": 0.6,
+      "pan": -0.1,
+      "layer": "band"
+    },
+    "tap": {
+      "instrument": "drums",
+      "gain": 2.0,
+      "pan": 0.0,
+      "layer": "band"
+    }
+  },
+  "sections": {
+    "first": {
+      "bars": 4,
+      "chords": "Em | C | G | B7",
+      "parts": {
+        "hum": "@0.78 D4:3/2^ B4:1/2 A4:1 E4:1& | E4:3/2 G4:2 r:1/2 | B4:1/2 A4:1/2 B4:1/2 D5:3/2^ B4:1 | A4:1/2 B4:1/2 A4:1/2 F#4:3/2 D#4:1",
+        "guitar": "@0.62 r:1/2 E3+G3+B3:1/2. r:1/2 E3+G3+B3:1/2. r:1/2 E3+G3+B3:1/2. r:1/2 E3+G3+B3:1/2. | r:1/2 E3+G3+C4:1/2. r:1/2 E3+G3+C4:1/2. r:1/2 E3+G3+C4:1/2. r:1/2 E3+G3+C4:1/2. | r:1/2 G3+B3+D4:1/2. r:1/2 G3+B3+D4:1/2. r:1/2 G3+B3+D4:1/2. r:1/2 G3+B3+D4:1/2. | r:1/2 F#3+A3+B3+Eb4:1/2. r:1/2 F#3+A3+B3+Eb4:1/2. r:1/2 F#3+A3+B3+Eb4:1/2. r:1/2 F#3+A3+B3+Eb4:1/2.",
+        "bass": "@0.7 E2:1! r:1/2 E2:1/2 E2:1 r:1 | C3:1! r:1/2 C3:1/2 C3:1 r:1 | G2:1! r:1/2 G2:1/2 G2:1 r:1 | B2:1! r:1/2 B2:1/2 B2:1 r:1",
+        "tap": "@0.6 rim:1/2 shaker:1/2 brush:1/2 shaker:1/2 rim:1/2 shaker:1/2 brush:1/2 shaker:1/2 | rim:1/2 shaker:1/2 brush:1/2 shaker:1/2 rim:1/2 shaker:1/2 brush:1/2 shaker:1/2 | rim:1/2 shaker:1/2 brush:1/2 shaker:1/2 rim:1/2 shaker:1/2 brush:1/2 shaker:1/2 | rim:1/2 shaker:1/2 brush:1/2 shaker:1/2 rim:1/2 shaker:1/2 brush:1/2 shaker:1/2"
+      }
+    },
+    "second": {
+      "bars": 4,
+      "chords": "Em | C | D | G",
+      "parts": {
+        "hum": "@0.88 D4:3/2^ B4:1/2! A4:1 E4:1& | E4:3/2 G4:2 r:1/2 | A4:1/2 B4:1/2 D5:1 E5:1^ D5:1/2 B4:1/2 | G4:4~",
+        "guitar": "@0.62 r:1/2 E3+G3+B3:1/2. r:1/2 E3+G3+B3:1/2. r:1/2 E3+G3+B3:1/2. r:1/2 E3+G3+B3:1/2. | r:1/2 E3+G3+C4:1/2. r:1/2 E3+G3+C4:1/2. r:1/2 E3+G3+C4:1/2. r:1/2 E3+G3+C4:1/2. | r:1/2 F#3+A3+D4:1/2. r:1/2 F#3+A3+D4:1/2. r:1/2 F#3+A3+D4:1/2. r:1/2 F#3+A3+D4:1/2. | G3+B3+D4+G4:4!",
+        "bass": "@0.7 E2:1! r:1/2 E2:1/2 E2:1 r:1 | C3:1! r:1/2 C3:1/2 C3:1 r:1 | D3:1! r:1/2 D3:1/2 D3:1 r:1 | G2:4!",
+        "tap": "@0.6 rim:1/2 shaker:1/2 brush:1/2 shaker:1/2 rim:1/2 shaker:1/2 brush:1/2 shaker:1/2 | rim:1/2 shaker:1/2 brush:1/2 shaker:1/2 rim:1/2 shaker:1/2 brush:1/2 shaker:1/2 | rim:1/2 shaker:1/2 brush:1/2 shaker:1/2 rim:1/2 shaker:1/2 brush:1/2 shaker:1/2 | rim:1! r:3"
+      }
+    }
+  },
+  "arrangement": [
+    "first",
+    "second"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "title": "Cold Iron Chains",
+  "bpm": 108,
+  "meter": "4/4",
+  "key": "D minor",
+  "loop": false,
+  "voices": {
+    "bones": {
+      "instrument": "orch_trombones",
+      "gain": 1.15,
+      "pan": -0.1,
+      "reverb": 0.42
+    },
+    "celli": {
+      "instrument": "orch_celli",
+      "gain": 0.9,
+      "pan": 0.2,
+      "reverb": 0.38
+    },
+    "basses": {
+      "instrument": "orch_basses",
+      "gain": 0.95,
+      "pan": -0.15,
+      "reverb": 0.35
+    },
+    "choir": {
+      "instrument": "orch_choir",
+      "gain": 0.72,
+      "pan": 0.0,
+      "reverb": 0.48
+    },
+    "anvil": {
+      "instrument": "drums",
+      "gain": 0.72,
+      "pan": 0.12
+    }
+  },
+  "sections": {
+    "toll": {
+      "bars": 4,
+      "chords": "Dm | Eb | C | Am",
+      "parts": {
+        "bones": "@0.86 D4:2! Eb4:2 | C4:2! A3:2 | D4:1! r:1 Eb4:1! r:1 | C4:1! r:1 A3:2~",
+        "celli": "@0.72 D2:4 | Eb2:4 | C3:4 | A2:4",
+        "basses": "@0.76 D2:4 | Eb2:4 | C2:4 | A1:4",
+        "choir": "@0.55 D3+F3+A3:4 | Eb3+G3+Bb3:4 | E3+G3+C4:4 | E3+A3+C4:4",
+        "anvil": "@0.62 kick:1! r:1 rim:1/2 r:1/2 kick:1 | kick:1! r:1 rim:1/2 r:1/2 kick:1 | kick:1! r:1 rim:1/2 r:1/2 kick:1 | kick:1! r:1 rim:1/2 r:1/2 kick:1"
+      }
+    },
+    "lock": {
+      "bars": 4,
+      "chords": "Dm | Bb | A | Dm",
+      "parts": {
+        "bones": "@0.90 D4:2! Eb4:2 | D4:2 Bb3:2 | A3:2 C#4:2 | D4:4~",
+        "celli": "@0.74 D3:4 | Bb2:4 | A2:4 | D3:4!",
+        "basses": "@0.78 D2:4 | Bb1:4 | A1:4 | D2:4!",
+        "choir": "@0.58 D3+F3+A3:4 | D3+F3+Bb3:4 | E3+A3+Db4:4 | D3+F3+A3:4",
+        "anvil": "@0.58 kick:1! r:1 rim:1/2 r:1/2 kick:1 | kick:1! r:1 rim:1/2 r:1/2 kick:1 | kick:1! r:1 rim:1/2 r:1/2 kick:1 | kick:1! r:3"
+      }
+    }
+  },
+  "arrangement": [
+    "toll",
+    "lock"
+  ]
+}

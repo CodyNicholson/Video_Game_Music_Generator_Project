@@ -1050,6 +1050,537 @@ def PurifyChime():
     return wide(arp + shimmer, rng, 12.0)
 
 
+def raft_note(name, freq, seconds, held):
+    """One note of Mistral's tune on Lyra's lyre, then the rafts passing it back: horns answering, farther and farther away."""
+    rng = rng_for(name)
+    t = clock(seconds)
+    pluck = sum(np.sin(TWO_PI * freq * n * (1.0 + 0.0004 * n * n) * t) / n ** 1.1 * decay(t, 0.75 / n ** 0.7) for n in range(1, 9))
+    pick = band(white(len(t), rng), 1200.0, 6000.0) * decay(t, 0.012) * 0.5
+    signal = (pluck * rise(t, 0.003) + pick) * 0.6
+    for k in range(3):
+        start = 0.28 + k * 0.34
+        tail = clock(seconds - start)
+        breath = rise(tail, 0.05) * decay(tail, held)
+        phase = np.cumsum(freq * 0.5 * (1.0 + 0.004 * np.sin(TWO_PI * 5.0 * tail + k))) / SR
+        horn = sum(np.sin(TWO_PI * n * phase) / n ** 0.9 for n in range(1, 9))
+        at(signal, start, low(horn, 1500.0 - 380.0 * k) * breath, 0.3 * 0.62 ** k)
+    fade = np.clip((t[-1] - t) / 0.35, 0.0, 1.0)
+    return wide(signal * fade, rng, 14.0)
+
+
+@effect
+def TuneLow():
+    """The low note that steers the rafts, "hold steady": D, held long."""
+    return raft_note("tunelow", 293.66, 2.2, 0.55)
+
+
+@effect
+def TuneHigh():
+    """The high note that steers the rafts, "come round": the B above it, cut short."""
+    return raft_note("tunehigh", 493.88, 1.7, 0.2)
+
+
+@effect
+def HornNote():
+    """One G on Mistral's storm-horn. The game plays it at other pitches for the rest of her tune."""
+    rng = rng_for("hornnote")
+    t = clock(1.5)
+    freq = 392.0 * (1.0 - 0.05 * np.exp(-t / 0.03)) * (1.0 + 0.006 * np.sin(TWO_PI * 5.2 * t) * rise(t, 0.4))
+    phase = np.cumsum(freq) / SR
+    brass = sum(np.sin(TWO_PI * n * phase) / n ** 0.75 for n in range(1, 14))
+    under = sum(np.sin(TWO_PI * n * phase * 0.5) / n for n in range(1, 8))
+    body = low(brass, 3400.0) + 0.55 * low(under, 1400.0)
+    air = band(white(len(t), rng), 700.0, 3200.0) * 0.12
+    shape = rise(t, 0.025) * (0.35 + 0.65 * decay(t, 0.45)) * np.clip((t[-1] - t) / 0.45, 0.0, 1.0)
+    return wide(np.tanh((body + air) * 0.55) * shape, rng, 12.0)
+
+
+@effect
+def SungNote():
+    """One G sung badly down a broken horn. The game plays it at other pitches for the rest of her tune."""
+    rng = rng_for("sungnote")
+    t = clock(1.4)
+    # She slides up to the note and wavers once she's there.
+    freq = 392.0 * (1.0 - 0.09 * np.exp(-t / 0.07)) * (1.0 + 0.016 * np.sin(TWO_PI * 5.8 * t + 0.6) * rise(t, 0.25))
+    phase = np.cumsum(freq) / SR
+    voice = sum(np.sin(TWO_PI * n * phase) / n ** 0.9 for n in range(1, 20))
+    ah = 1.0 * band(voice, 620.0, 1000.0) + 0.75 * band(voice, 1050.0, 1450.0) + 0.3 * band(voice, 2500.0, 3100.0) + 0.45 * low(voice, 480.0)
+    breath = band(white(len(t), rng), 900.0, 4200.0) * 0.16
+    shape = rise(t, 0.06) * (0.5 + 0.5 * decay(t, 0.6)) * np.clip((t[-1] - t) / 0.4, 0.0, 1.0)
+    return wide((ah + breath) * shape, rng, 10.0)
+
+
+@effect
+def HornCrack():
+    """The storm-horn splits in the middle of a note, and what's left of the air hisses out."""
+    rng = rng_for("horncrack")
+    t = clock(1.6)
+    crack = white(len(t), rng) * decay(t, 0.02) + band(white(len(t), rng), 300.0, 1800.0) * decay(t, 0.09) * 0.9
+    freq = 330.0 * np.exp(-t / 0.55) + 70.0
+    phase = np.cumsum(freq) / SR
+    groan = low(sum(np.sin(TWO_PI * n * phase) / n ** 0.6 for n in range(1, 10)), 1800.0) * decay(t, 0.22) * 0.5
+    ring = sum(np.sin(TWO_PI * f * t) * decay(t, 0.3) for f in (1130.0, 1790.0, 2610.0)) * 0.12
+    hiss = band(white(len(t), rng), 1500.0, 6000.0) * decay(t, 0.45) * 0.16
+    fade = np.clip((t[-1] - t) / 0.3, 0.0, 1.0)
+    return wide((crack + groan + ring + hiss) * fade, rng, 14.0)
+
+
+@effect
+def TownBell():
+    """One stroke of a small town's church bell, heard across open sky."""
+    rng = rng_for("townbell")
+    t = clock(4.2)
+    partials = ((0.5, 0.45, 1.9), (1.0, 0.8, 1.3), (1.19, 0.6, 1.0), (1.5, 0.35, 0.8), (2.0, 0.7, 0.7), (2.74, 0.3, 0.4), (4.1, 0.16, 0.2))
+    ring = sum(g * np.sin(TWO_PI * 311.13 * f * t + 0.6 * np.sin(TWO_PI * 0.9 * t + f)) * decay(t, tau) for f, g, tau in partials)
+    strike = band(white(len(t), rng), 900.0, 3200.0) * decay(t, 0.015) * 0.35
+    fade = np.clip((t[-1] - t) / 0.6, 0.0, 1.0)
+    return wide(low(ring * rise(t, 0.004) + strike, 2600.0) * fade, rng, 16.0)
+
+@effect
+def CrewCheer():
+    """A gun crew cheering all at once: a couple of dozen voices sliding up to a shout and falling away."""
+    rng = rng_for("crewcheer")
+    seconds = 2.6
+    t = clock(seconds)
+    out = np.zeros(len(t))
+    for k in range(26):
+        start = rng.uniform(0.0, 0.35) + (0.9 if k % 3 == 0 else 0.0)
+        tail = clock(seconds - start)
+        pitch = rng.uniform(125.0, 290.0)
+        freq = pitch * (0.8 + 0.45 * np.exp(-((tail - 0.35) / 0.4) ** 2)) * (1.0 + 0.02 * np.sin(TWO_PI * rng.uniform(4.0, 7.0) * tail + k))
+        phase = np.cumsum(freq) / SR
+        voice = sum(np.sin(TWO_PI * n * phase) / n ** 0.8 for n in range(1, 16))
+        shift = rng.uniform(0.9, 1.15)
+        mouth = band(voice, 560.0 * shift, 950.0 * shift) + 0.7 * band(voice, 1050.0 * shift, 1600.0 * shift) + 0.25 * band(voice, 2400.0, 3200.0)
+        at(out, start, mouth * rise(tail, 0.07) * decay(tail, rng.uniform(0.5, 0.9)), 0.09)
+    air = band(white(len(t), rng), 700.0, 3600.0) * rise(t, 0.12) * decay(t, 0.8) * 0.12
+    fade = np.clip((t[-1] - t) / 0.5, 0.0, 1.0)
+    return wide((out + air) * fade, rng, 18.0)
+
+@effect
+def DogWhistle():
+    """One short note on a trainer's brass whistle: a pea rattling in a hard, high tone."""
+    rng = rng_for("dogwhistle")
+    seconds = 0.34
+    t = clock(seconds)
+    freq = 2350.0 * (1.0 + 0.035 * np.sin(TWO_PI * 38.0 * t)) * (0.94 + 0.06 * rise(t, 0.03))
+    phase = np.cumsum(freq) / SR
+    tone = np.sin(TWO_PI * phase) + 0.22 * np.sin(TWO_PI * 2.0 * phase) + 0.08 * np.sin(TWO_PI * 3.0 * phase)
+    breath = band(white(len(t), rng), 1800.0, 5200.0) * 0.35
+    fade = np.clip((t[-1] - t) / 0.06, 0.0, 1.0)
+    return wide((tone * (0.8 + 0.2 * np.sin(TWO_PI * 38.0 * t)) + breath) * rise(t, 0.012) * fade, rng, 6.0)
+
+@effect
+def BrassBark():
+    """Cinder's bark: a big dog's, out of a brass chest with a furnace in it."""
+    rng = rng_for("brassbark")
+    seconds = 0.62
+    t = clock(seconds)
+    out = np.zeros(len(t))
+    for start, size, pitch in ((0.0, 1.0, 215.0), (0.24, 0.75, 190.0)):
+        tail = clock(seconds - start)
+        freq = pitch * (0.7 + 0.75 * np.exp(-((tail - 0.035) / 0.045) ** 2))
+        phase = np.cumsum(freq) / SR
+        voice = sum(np.sin(TWO_PI * n * phase) / n ** 0.7 for n in range(1, 18))
+        mouth = band(voice, 420.0, 900.0) + 0.7 * band(voice, 1000.0, 1900.0) + band(white(len(tail), rng), 500.0, 2600.0) * 0.5
+        clang = sum(np.sin(TWO_PI * f * tail) * g for f, g in ((523.0, 0.25), (871.0, 0.16), (1340.0, 0.1))) * decay(tail, 0.11)
+        at(out, start, (mouth * rise(tail, 0.008) * decay(tail, 0.075) + clang * rise(tail, 0.004)) * size, 0.8)
+    fade = np.clip((t[-1] - t) / 0.08, 0.0, 1.0)
+    return wide(out * fade, rng, 10.0)
+
+
+@effect
+def SilkTear():
+    """Taut black silk ripping cleanly across the seam when Sable folds a contract."""
+    rng = rng_for("silktear")
+    seconds = 0.36
+    t = clock(seconds)
+    snag = band(white(len(t), rng), 2200.0, 6800.0) * rise(t, 0.003) * decay(t, 0.025) * 1.15
+    flutter = 0.65 + 0.35 * np.sin(TWO_PI * (42.0 + 23.0 * np.clip(t / 0.28, 0.0, 1.0)) * t + 0.4 * np.sin(TWO_PI * 11.0 * t))
+    gate = np.where(t < 0.28, rise(t, 0.008), decay(t, 0.018, 0.28))
+    body = band(white(len(t), rng), 1400.0, 5600.0) * flutter * gate * 0.9
+    sheen = band(white(len(t), rng), 5000.0, 9500.0) * flutter * gate * 0.55
+    friction = np.sin(TWO_PI * np.cumsum(1650.0 + 1350.0 * np.clip(t / 0.28, 0.0, 1.0)) / SR) * gate * flutter * 0.09
+    fade = np.clip((t[-1] - t) / 0.045, 0.0, 1.0)
+    return wide((snag + body + sheen + friction) * fade, rng, 7.0)
+
+
+@effect
+def SilkBurnHiss():
+    """A wax-sealed silk contract catching on hot brazier coals with crackles and ember whoosh."""
+    rng = rng_for("silkburnhiss")
+    seconds = 1.15
+    t = clock(seconds)
+    sizzle = band(white(len(t), rng), 3200.0, 9200.0) * rise(t, 0.015) * decay(t, 0.34) * 0.78
+    whoosh = band(white(len(t), rng), 180.0, 750.0) * rise(t, 0.06) * decay(t, 0.45) * 0.68
+    out = sizzle + whoosh
+    for k in range(14):
+        start = 0.05 + k * 0.068 + float(rng.uniform(-0.02, 0.02))
+        start = max(0.01, min(start, seconds - 0.08))
+        tail = clock(seconds - start)
+        pop = band(white(len(tail), rng), 2800.0, 8200.0) * rise(tail, 0.001) * decay(tail, 0.008)
+        gain = float(rng.uniform(0.35, 0.95)) * (1.0 - 0.55 * (start / seconds))
+        at(out, start, pop, gain)
+    fade = np.clip((t[-1] - t) / 0.14, 0.0, 1.0)
+    return wide(out * fade, rng, 11.0)
+
+
+@effect
+def CoinClink():
+    """A tarnished silver coin dropped onto wood and slate with two crisp settle bounces."""
+    rng = rng_for("coinclink")
+    seconds = 0.52
+    t = clock(seconds)
+    out = np.zeros(len(t))
+    partials = ((2860.0, 0.42, 0.14), (4130.0, 0.32, 0.11), (5890.0, 0.24, 0.085), (7420.0, 0.16, 0.07), (9180.0, 0.1, 0.055))
+    for start, gain, ring_scale in ((0.0, 1.0, 1.0), (0.115, 0.48, 0.72), (0.19, 0.22, 0.48)):
+        tail = clock(seconds - start)
+        ring = sum(np.sin(TWO_PI * f * tail) * g * decay(tail, tau * ring_scale) for f, g, tau in partials)
+        click = band(white(len(tail), rng), 3500.0, 9000.0) * rise(tail, 0.001) * decay(tail, 0.004) * 0.55
+        at(out, start, (ring + click) * rise(tail, 0.001), gain)
+    fade = np.clip((t[-1] - t) / 0.06, 0.0, 1.0)
+    return wide(out * fade, rng, 6.0)
+
+
+@effect
+def SearchlightPing():
+    """Mechanical iron shutter snap followed by a tense sweeping brass-and-glass alert ping."""
+    rng = rng_for("searchlightping")
+    seconds = 0.58
+    t = clock(seconds)
+    shutter = band(white(len(t), rng), 900.0, 3200.0) * rise(t, 0.002) * decay(t, 0.018) * 0.85
+    thump = sweep(180.0 - 85.0 * np.clip(t / 0.06, 0.0, 1.0)) * rise(t, 0.002) * decay(t, 0.04) * 0.55
+    ping_env = rise(t, 0.012) * decay(t, 0.22, 0.01)
+    ping_freq = 740.0 + 44.0 * np.clip(t / 0.18, 0.0, 1.0)
+    ping = (
+        np.sin(TWO_PI * np.cumsum(ping_freq) / SR) * 0.65
+        + np.sin(TWO_PI * 1046.5 * t) * 0.28 * decay(t, 0.18, 0.01)
+        + np.sin(TWO_PI * 1568.0 * t) * 0.22 * decay(t, 0.12, 0.01)
+    ) * ping_env
+    fade = np.clip((t[-1] - t) / 0.08, 0.0, 1.0)
+    return wide((shutter + thump + ping) * fade, rng, 9.0)
+
+
+@effect
+def DoorKnock():
+    """Three measured wooden knuckle knocks on Nora's painted Free Haven door."""
+    rng = rng_for("doorknock")
+    seconds = 0.84
+    t = clock(seconds)
+    out = np.zeros(len(t))
+    for start, pitch_shift, gain in ((0.02, 1.0, 1.0), (0.26, 0.96, 0.86), (0.50, 1.03, 0.94)):
+        tail = clock(seconds - start)
+        f1 = (185.0 - 55.0 * np.clip(tail / 0.045, 0.0, 1.0)) * pitch_shift
+        f2 = (365.0 - 85.0 * np.clip(tail / 0.035, 0.0, 1.0)) * pitch_shift
+        body = (sweep(f1) * 0.75 + sweep(f2) * 0.38) * rise(tail, 0.002) * decay(tail, 0.032)
+        knuckle = band(white(len(tail), rng), 800.0, 2600.0) * rise(tail, 0.001) * decay(tail, 0.009) * 0.55
+        at(out, start, body + knuckle, gain)
+    fade = np.clip((t[-1] - t) / 0.06, 0.0, 1.0)
+    return wide(out * fade, rng, 8.0)
+
+
+@effect
+def IronGrateDrop():
+    """Metallic unlatch clank, heavy iron grate swinging down, and Undertow wind whoosh."""
+    rng = rng_for("irongratedrop")
+    seconds = 1.45
+    t = clock(seconds)
+    latch = band(white(len(t), rng), 1100.0, 3400.0) * rise(t, 0.002) * decay(t, 0.028) * 0.9
+    swing_t = np.clip(t - 0.14, 0.0, None)
+    swing_gate = np.where(t >= 0.14, 1.0, 0.0)
+    groan = sweep(120.0 - 52.0 * np.clip(swing_t / 0.55, 0.0, 1.0)) * rise(swing_t, 0.01) * decay(swing_t, 0.22) * swing_gate * 0.8
+    wind = band(white(len(t), rng), 180.0, 620.0) * np.clip((t - 0.18) / 0.2, 0.0, 1.0) * decay(np.clip(t - 0.3, 0.0, None), 0.45) * 0.72
+    slam = np.zeros(len(t))
+    tail = clock(seconds - 0.48)
+    hit = sweep(95.0 - 48.0 * np.clip(tail / 0.12, 0.0, 1.0)) * rise(tail, 0.002) * decay(tail, 0.12) * 1.15
+    ring = band(white(len(tail), rng), 600.0, 2200.0) * rise(tail, 0.002) * decay(tail, 0.09) * 0.65
+    at(slam, 0.48, hit + ring, 1.0)
+    fade = np.clip((t[-1] - t) / 0.12, 0.0, 1.0)
+    return wide((latch + groan + wind + slam) * fade, rng, 10.0)
+
+
+@effect
+def ChainRattle():
+    """Bright metallic clinking cluster of heavy keyring and anchor-chain links."""
+    rng = rng_for("chainrattle")
+    seconds = 0.78
+    t = clock(seconds)
+    out = np.zeros(len(t))
+    for start, lo, hi, gain in (
+        (0.02, 2200.0, 5200.0, 0.85),
+        (0.11, 1800.0, 4400.0, 0.70),
+        (0.22, 2600.0, 6000.0, 0.92),
+        (0.36, 1900.0, 4700.0, 0.62),
+        (0.49, 2400.0, 5600.0, 0.78),
+    ):
+        tail = clock(seconds - start)
+        clink = band(white(len(tail), rng), lo, hi) * rise(tail, 0.001) * decay(tail, 0.024)
+        ping = sweep(lo * 0.6 + np.zeros_like(tail)) * rise(tail, 0.001) * decay(tail, 0.036) * 0.35
+        at(out, start, clink + ping, gain)
+    fade = np.clip((t[-1] - t) / 0.06, 0.0, 1.0)
+    return wide(out * fade, rng, 9.0)
+
+
+@effect
+def FurnaceSizzle():
+    """Hot iron impact followed by high-band steam/sizzle hiss and ember crackle."""
+    rng = rng_for("furnacesizzle")
+    seconds = 1.05
+    t = clock(seconds)
+    impact = sweep(140.0 - 65.0 * np.clip(t / 0.06, 0.0, 1.0)) * rise(t, 0.002) * decay(t, 0.055) * 0.85
+    hiss = band(white(len(t), rng), 2600.0, 7400.0) * rise(t, 0.015) * decay(t, 0.36) * 0.72
+    crackle = band(white(len(t), rng), 1400.0, 4200.0) * (np.sin(2 * np.pi * 23.0 * t) > 0.6).astype(float) * decay(t, 0.32) * 0.38
+    fade = np.clip((t[-1] - t) / 0.1, 0.0, 1.0)
+    return wide((impact + hiss + crackle) * fade, rng, 9.5)
+
+
+@effect
+def FlailImpactHeavy():
+    """Deep sub-thud, crunchy mid-metal clatter, and dark iron ring decay."""
+    rng = rng_for("flailimpactheavy")
+    seconds = 0.68
+    t = clock(seconds)
+    thud = sweep(130.0 - 82.0 * np.clip(t / 0.09, 0.0, 1.0)) * rise(t, 0.001) * decay(t, 0.11) * 1.25
+    crunch = band(white(len(t), rng), 450.0, 2200.0) * rise(t, 0.002) * decay(t, 0.05) * 0.95
+    ring = (sweep(310.0 + np.zeros_like(t)) * 0.35 + sweep(462.0 + np.zeros_like(t)) * 0.22) * rise(t, 0.002) * decay(t, 0.18)
+    fade = np.clip((t[-1] - t) / 0.08, 0.0, 1.0)
+    return wide((thud + crunch + ring) * fade, rng, 8.5)
+
+
+@effect
+def LeverClunk():
+    """Ratcheting steel lever pull ending in a heavy low mechanical lock clunk."""
+    rng = rng_for("leverclunk")
+    seconds = 0.56
+    t = clock(seconds)
+    out = np.zeros(len(t))
+    for start, freq, gain in ((0.02, 420.0, 0.55), (0.14, 380.0, 0.62)):
+        tail = clock(seconds - start)
+        tick = band(white(len(tail), rng), 1100.0, 3200.0) * rise(tail, 0.001) * decay(tail, 0.015) * 0.7
+        body = sweep(freq + np.zeros_like(tail)) * rise(tail, 0.001) * decay(tail, 0.02) * 0.4
+        at(out, start, tick + body, gain)
+    tail = clock(seconds - 0.26)
+    clunk = sweep(165.0 - 95.0 * np.clip(tail / 0.06, 0.0, 1.0)) * rise(tail, 0.002) * decay(tail, 0.065) * 1.2
+    lock = band(white(len(tail), rng), 500.0, 1900.0) * rise(tail, 0.002) * decay(tail, 0.04) * 0.75
+    at(out, 0.26, clunk + lock, 1.0)
+    fade = np.clip((t[-1] - t) / 0.06, 0.0, 1.0)
+    return wide(out * fade, rng, 8.0)
+
+
+@effect
+def WaxSealBreak():
+    """Brittle crimson wax snapping cleanly, followed by stiff parchment unfolding."""
+    rng = rng_for("waxsealbreak")
+    seconds = 0.54
+    t = clock(seconds)
+    out = np.zeros(len(t))
+    # Initial brittle wax crack
+    crack = band(white(len(t), rng), 1600.0, 6200.0) * rise(t, 0.001) * decay(t, 0.014) * 1.15
+    snap_body = sweep(290.0 - 165.0 * np.clip(t / 0.035, 0.0, 1.0)) * rise(t, 0.001) * decay(t, 0.022) * 0.65
+    out += crack + snap_body
+    # Secondary tiny wax chip
+    t2 = clock(seconds - 0.045)
+    chip = band(white(len(t2), rng), 2400.0, 7400.0) * rise(t2, 0.001) * decay(t2, 0.009) * 0.62
+    at(out, 0.045, chip, 1.0)
+    # Stiff parchment rustle/unfold
+    t3 = clock(seconds - 0.11)
+    flutter = 0.65 + 0.35 * np.sin(TWO_PI * 24.0 * t3 + 0.3 * np.sin(TWO_PI * 7.0 * t3))
+    rustle = band(white(len(t3), rng), 1800.0, 7200.0) * flutter * rise(t3, 0.035) * decay(t3, 0.14) * 0.48
+    at(out, 0.11, rustle, 1.0)
+    fade = np.clip((t[-1] - t) / 0.07, 0.0, 1.0)
+    return wide(out * fade, rng, 7.5)
+
+
+@effect
+def QuillScratch():
+    """Two deliberate dry nib-on-parchment strokes across Cassian's ledger."""
+    rng = rng_for("quillscratch")
+    seconds = 0.64
+    t = clock(seconds)
+    out = np.zeros(len(t))
+    for start, dur, lo, hi, gain in (
+        (0.03, 0.21, 2200.0, 6800.0, 0.92),
+        (0.32, 0.24, 1900.0, 6400.0, 1.0),
+    ):
+        tail = clock(seconds - start)
+        win = np.where(tail <= dur, np.sin(np.pi * np.clip(tail / dur, 0.0, 1.0)) ** 0.7, 0.0)
+        grain = 0.65 + 0.35 * np.sin(TWO_PI * 52.0 * tail + 0.5 * np.sin(TWO_PI * 13.0 * tail))
+        nib = band(white(len(tail), rng), lo, hi) * grain * win
+        paper = band(white(len(tail), rng), 900.0, 2100.0) * win * 0.28
+        click = band(white(len(tail), rng), 3200.0, 7800.0) * rise(tail, 0.001) * decay(tail, 0.007) * 0.35
+        at(out, start, nib + paper + click, gain)
+    fade = np.clip((t[-1] - t) / 0.06, 0.0, 1.0)
+    return wide(out * fade, rng, 6.5)
+
+
+@effect
+def ParleyChime():
+    """Low resonant brass pocket-watch and ship-bell chime marking a standoff beat."""
+    rng = rng_for("parleychime")
+    seconds = 0.98
+    t = clock(seconds)
+    base = 329.63  # E4, matching Cassian's E minor key
+    partials = ((1.0, 0.82, 0.42), (1.50, 0.40, 0.32), (2.01, 0.48, 0.26), (2.76, 0.22, 0.18), (4.07, 0.14, 0.11))
+    bell = sum(g * np.sin(TWO_PI * base * f * t) * decay(t, tau) for f, g, tau in partials)
+    hammer = band(white(len(t), rng), 1800.0, 5600.0) * rise(t, 0.001) * decay(t, 0.008) * 0.42
+    fade = np.clip((t[-1] - t) / 0.18, 0.0, 1.0)
+    return wide((low(bell, 3600.0) * rise(t, 0.002) + hammer) * fade, rng, 11.0)
+
+
+@effect
+def HarnessCrackle():
+    """High-voltage Prime Core lightning arc snap, sizzling hum, and rib-jolt thump."""
+    rng = rng_for("harnesscrackle")
+    seconds = 0.76
+    t = clock(seconds)
+    out = np.zeros(len(t))
+    # Rib-jolt low thump
+    thump = sweep(155.0 - 95.0 * np.clip(t / 0.08, 0.0, 1.0)) * rise(t, 0.001) * decay(t, 0.09) * 0.82
+    # Continuous electrical buzz hum
+    buzz = (np.sin(TWO_PI * 120.0 * t) * 0.45 + np.sin(TWO_PI * 240.0 * t) * 0.25 + np.sin(TWO_PI * 360.0 * t) * 0.18)
+    sizzle = band(white(len(t), rng), 2600.0, 9200.0) * rise(t, 0.004) * decay(t, 0.28) * 0.72
+    out += thump + buzz * rise(t, 0.004) * decay(t, 0.22) * 0.42 + sizzle
+    # Crackling arc bursts
+    for start, gain in ((0.0, 1.05), (0.06, 0.78), (0.14, 0.92), (0.23, 0.65), (0.34, 0.58), (0.48, 0.40)):
+        tail = clock(seconds - start)
+        arc = band(white(len(tail), rng), 3200.0, 10500.0) * rise(tail, 0.001) * decay(tail, 0.011)
+        zap = sweep(1900.0 - 1150.0 * np.clip(tail / 0.025, 0.0, 1.0)) * rise(tail, 0.001) * decay(tail, 0.018) * 0.35
+        at(out, start, arc + zap, gain)
+    fade = np.clip((t[-1] - t) / 0.10, 0.0, 1.0)
+    return wide(out * fade, rng, 10.5)
+
+
+@effect
+def ChainLockShut():
+    """Heavy iron chain link clink followed by a cold steel padlock bolt slamming shut."""
+    rng = rng_for("chainlockshut")
+    seconds = 0.68
+    t = clock(seconds)
+    out = np.zeros(len(t))
+    # Two chain clinks
+    for start, lo, hi, gain in ((0.02, 2200.0, 5600.0, 0.76), (0.13, 1900.0, 4900.0, 0.68)):
+        tail = clock(seconds - start)
+        clink = band(white(len(tail), rng), lo, hi) * rise(tail, 0.001) * decay(tail, 0.02)
+        ping = sweep(lo * 0.58 + np.zeros_like(tail)) * rise(tail, 0.001) * decay(tail, 0.032) * 0.32
+        at(out, start, clink + ping, gain)
+    # Cold steel bolt slamming shut
+    tail = clock(seconds - 0.27)
+    bolt = sweep(220.0 - 125.0 * np.clip(tail / 0.055, 0.0, 1.0)) * rise(tail, 0.001) * decay(tail, 0.068) * 1.25
+    clack = band(white(len(tail), rng), 750.0, 3100.0) * rise(tail, 0.001) * decay(tail, 0.028) * 0.95
+    ring = (
+        np.sin(TWO_PI * 645.0 * tail) * 0.28 * decay(tail, 0.14)
+        + np.sin(TWO_PI * 1090.0 * tail) * 0.20 * decay(tail, 0.10)
+        + np.sin(TWO_PI * 1720.0 * tail) * 0.12 * decay(tail, 0.07)
+    )
+    at(out, 0.27, bolt + clack + ring, 1.0)
+    fade = np.clip((t[-1] - t) / 0.08, 0.0, 1.0)
+    return wide(out * fade, rng, 8.5)
+
+
+@effect
+def RaceCountdownPip():
+    """Crisp brass airship-race countdown pip before the starting horn."""
+    rng = rng_for("racecountdownpip")
+    seconds = 0.24
+    t = clock(seconds)
+    tone = (
+        np.sin(TWO_PI * 880.0 * t) * 0.65
+        + np.sin(TWO_PI * 1760.0 * t) * 0.25
+    ) * rise(t, 0.004) * decay(t, 0.09)
+    click = band(white(len(t), rng), 2000.0, 5200.0) * decay(t, 0.014) * 0.25
+    return wide(tone + click, rng, 5.0)
+
+
+@effect
+def RaceStartHorn():
+    """Bright twin-tone brass Cloud-Ring starting horn with turbine roar."""
+    rng = rng_for("racestarthorn")
+    seconds = 0.85
+    t = clock(seconds)
+    horn = (
+        np.sin(TWO_PI * 440.0 * t) * 0.50
+        + np.sin(TWO_PI * 659.25 * t) * 0.42
+        + np.sin(TWO_PI * 880.0 * t) * 0.24
+        + np.sin(TWO_PI * 1318.5 * t) * 0.12
+    ) * rise(t, 0.015) * decay(t, 0.42)
+    steam = band(white(len(t), rng), 600.0, 2800.0) * rise(t, 0.02) * decay(t, 0.35) * 0.30
+    fade = np.clip((t[-1] - t) / 0.08, 0.0, 1.0)
+    return wide((horn + steam) * fade, rng, 10.0)
+
+
+@effect
+def GateRingChime():
+    """Sparkling ascending brass-bell chime when threading a Cloud-Ring gate."""
+    rng = rng_for("gateringchime")
+    seconds = 0.48
+    t = clock(seconds)
+    out = np.zeros(len(t))
+    n1 = clock(0.28)
+    at(out, 0.0, (np.sin(TWO_PI * 987.77 * n1) * 0.55 + np.sin(TWO_PI * 1975.5 * n1) * 0.22) * rise(n1, 0.003) * decay(n1, 0.14), 1.0)
+    n2 = clock(0.34)
+    at(out, 0.09, (np.sin(TWO_PI * 1318.5 * n2) * 0.62 + np.sin(TWO_PI * 2637.0 * n2) * 0.25) * rise(n2, 0.003) * decay(n2, 0.18), 1.0)
+    air = band(white(len(t), rng), 1800.0, 6200.0) * rise(t, 0.01) * decay(t, 0.14) * 0.22
+    fade = np.clip((t[-1] - t) / 0.06, 0.0, 1.0)
+    return wide((out + air) * fade, rng, 8.0)
+
+
+@effect
+def SlipstreamWhoosh():
+    """Pressurized wind-tunnel slingshot whoosh when breaking out of a rival's wake."""
+    rng = rng_for("slipstreamwhoosh")
+    seconds = 0.68
+    t = clock(seconds)
+    whoosh = band(white(len(t), rng), 320.0, 3400.0) * rise(t, 0.06) * decay(t, 0.28) * 0.95
+    whine = sweep(340.0 + 580.0 * np.clip(t / 0.32, 0.0, 1.0)) * rise(t, 0.03) * decay(t, 0.26) * 0.42
+    fade = np.clip((t[-1] - t) / 0.08, 0.0, 1.0)
+    return wide((whoosh + whine) * fade, rng, 11.0)
+
+
+@effect
+def RedlineWarning():
+    """Urgent double brass-gauge warning chirp when manifold heat hits redline."""
+    rng = rng_for("redlinewarning")
+    seconds = 0.44
+    t = clock(seconds)
+    out = np.zeros(len(t))
+    p = clock(0.14)
+    chirp = (np.sin(TWO_PI * 1244.5 * p) * 0.60 + np.sin(TWO_PI * 1864.7 * p) * 0.26) * rise(p, 0.003) * decay(p, 0.07)
+    at(out, 0.0, chirp, 1.0)
+    at(out, 0.18, chirp * 1.1, 1.0)
+    fade = np.clip((t[-1] - t) / 0.05, 0.0, 1.0)
+    return wide(out * fade, rng, 6.0)
+
+
+@effect
+def ManifoldBlowout():
+    """Sharp valve pop followed by hissing steam vent and turbine sputter."""
+    rng = rng_for("manifoldblowout")
+    seconds = 0.92
+    t = clock(seconds)
+    pop = sweep(260.0 - 190.0 * np.clip(t / 0.09, 0.0, 1.0)) * rise(t, 0.002) * decay(t, 0.11) * 1.25
+    hiss = band(white(len(t), rng), 1100.0, 5600.0) * rise(t, 0.025) * decay(t, 0.42) * 0.85
+    sputter = (0.5 + 0.5 * np.sin(TWO_PI * 14.0 * t)) * band(white(len(t), rng), 260.0, 900.0) * decay(t, 0.46) * 0.45
+    fade = np.clip((t[-1] - t) / 0.09, 0.0, 1.0)
+    return wide((pop + hiss + sputter) * fade, rng, 11.0)
+
+
+@effect
+def PhotoFinishBell():
+    """Resonant brass finish-line bell with triumphant harmonic shimmer."""
+    rng = rng_for("photofinishbell")
+    seconds = 1.05
+    t = clock(seconds)
+    bell = (
+        np.sin(TWO_PI * 659.25 * t) * 0.55 * decay(t, 0.52)
+        + np.sin(TWO_PI * 1318.5 * t) * 0.34 * decay(t, 0.38)
+        + np.sin(TWO_PI * 1975.5 * t) * 0.20 * decay(t, 0.26)
+        + np.sin(TWO_PI * 2637.0 * t) * 0.12 * decay(t, 0.18)
+    ) * rise(t, 0.002)
+    strike = band(white(len(t), rng), 1800.0, 5400.0) * decay(t, 0.018) * 0.40
+    fade = np.clip((t[-1] - t) / 0.10, 0.0, 1.0)
+    return wide((bell + strike) * fade, rng, 9.0)
+
+
 def check(name, signal):
     """What a person would notice first: clipping, silence and clicks at either end."""
     problems = []

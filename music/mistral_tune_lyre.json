@@ -1,0 +1,108 @@
+{
+  "title": "Mistral's Tune (Lyre)",
+  "bpm": 132,
+  "meter": "4/4",
+  "key": "E minor",
+  "loop": false,
+  "voices": {
+    "melody": {
+      "instrument": "harp",
+      "gain": 1.35,
+      "pan": 0.08,
+      "reverb": 0.3,
+      "echo": 0.12,
+      "layer": "lyre",
+      "params": {
+        "osc": "saw",
+        "level": 0.5,
+        "attack": 0.001,
+        "decay": 1.1,
+        "release": 0.5,
+        "cutoff": 6000,
+        "dark_cutoff": 1500,
+        "dark_time": 0.2
+      }
+    },
+    "low": {
+      "instrument": "harp",
+      "gain": 0.7,
+      "pan": -0.2,
+      "reverb": 0.3,
+      "layer": "lyre",
+      "params": {
+        "osc": "saw",
+        "level": 0.5,
+        "attack": 0.001,
+        "decay": 1.1,
+        "release": 0.5,
+        "cutoff": 6000,
+        "dark_cutoff": 1500,
+        "dark_time": 0.2
+      }
+    },
+    "strings": {
+      "instrument": "orch_strings",
+      "gain": 1.7,
+      "pan": 0.0,
+      "layer": "glow"
+    },
+    "violins": {
+      "instrument": "orch_violins",
+      "gain": 2.2,
+      "pan": -0.15,
+      "layer": "glow"
+    },
+    "celli": {
+      "instrument": "orch_celli",
+      "gain": 0.7,
+      "pan": 0.2,
+      "layer": "glow"
+    }
+  },
+  "sections": {
+    "finding_it": {
+      "bars": 2,
+      "bpm": 92,
+      "chords": "Em | C",
+      "parts": {
+        "melody": "@0.66 D4:3/2 B4:1/2 A4:1 E4:1& | E4:3/2 G4:5/2"
+      }
+    },
+    "away": {
+      "bars": 4,
+      "chords": "Em | C | G | D",
+      "parts": {
+        "melody": "@0.85 D5:3/2! B5:1/2 A5:1 E5:1!& | E5:3/2 G5:5/2 | B5:1/2! D6:1/2 B5:1/2 A5:1/2 G5:1 D5:1 | F#5:1/2 A5:1/2 D6:1/2 A5:1/2 F#5:1 A5:1",
+        "low": "@0.55 E2:1/4 G2:1/4 B2:1/4 E3:1/4 G3:1/4 B3:1/4 E4:1/4 B3:1/4 E2:1/4 G2:1/4 B2:1/4 E3:1/4 G3:1/4 B3:1/4 E4:1/4 B3:1/4 | E2:1/4 G2:1/4 C3:1/4 E3:1/4 G3:1/4 C4:1/4 E4:1/4 C4:1/4 E2:1/4 G2:1/4 C3:1/4 E3:1/4 G3:1/4 C4:1/4 E4:1/4 C4:1/4 | G2:1/4 B2:1/4 D3:1/4 G3:1/4 B3:1/4 D4:1/4 G4:1/4 D4:1/4 G2:1/4 B2:1/4 D3:1/4 G3:1/4 B3:1/4 D4:1/4 G4:1/4 D4:1/4 | F#2:1/4 A2:1/4 D3:1/4 F#3:1/4 A3:1/4 D4:1/4 F#4:1/4 D4:1/4 F#2:1/4 A2:1/4 D3:1/4 F#3:1/4 A3:1/4 D4:1/4 F#4:1/4 D4:1/4"
+      }
+    },
+    "higher": {
+      "bars": 4,
+      "chords": "Em | C | Am | B7",
+      "parts": {
+        "melody": "@0.95 D5:3/2! B5:1/2! A5:1 E5:1!& | E5:3/2 G5:5/2 | C6:1/2! E6:1/2 C6:1/2 A5:1/2 E5:1/2 A5:1/2 C6:1 | B5:1/2! D#6:1/2 F#6:1/2 D#6:1/2 B5:1/2 A5:1/2 F#5:1/2 D#5:1/2",
+        "low": "@0.55 E2:1/4 G2:1/4 B2:1/4 E3:1/4 G3:1/4 B3:1/4 E4:1/4 B3:1/4 E2:1/4 G2:1/4 B2:1/4 E3:1/4 G3:1/4 B3:1/4 E4:1/4 B3:1/4 | E2:1/4 G2:1/4 C3:1/4 E3:1/4 G3:1/4 C4:1/4 E4:1/4 C4:1/4 E2:1/4 G2:1/4 C3:1/4 E3:1/4 G3:1/4 C4:1/4 E4:1/4 C4:1/4 | E2:1/4 A2:1/4 C3:1/4 E3:1/4 A3:1/4 C4:1/4 E4:1/4 C4:1/4 E2:1/4 A2:1/4 C3:1/4 E3:1/4 A3:1/4 C4:1/4 E4:1/4 C4:1/4 | F#2:1/4 A2:1/4 B2:1/4 F#3:1/4 A3:1/4 B3:1/4 F#4:1/4 B3:1/4 F#2:1/4 A2:1/4 B2:1/4 F#3:1/4 A3:1/4 B3:1/4 F#4:1/4 B3:1/4",
+        "strings": "@0.6 G3+B3+E4:4 | G3+C4+E4:4 | A3+C4+E4:4 | A3+B3+Eb4+F#4:4",
+        "celli": "@0.6 E2:4 | C3:4 | A2:4 | B2:4",
+        "violins": "@0.55 B4:4 | C5:4 | E5:4 | F#5:4"
+      }
+    },
+    "landing": {
+      "bars": 3,
+      "chords": "Em | C | G",
+      "parts": {
+        "melody": "@1.0 D5:3/2! B5:1/2! A5:1! E5:1!& | E5:3/2 G5:5/2! | G4:1/4 B4:1/4 D5:1/4 G5:1/4 B5:1/4 D6:1/4 G6:5/2!",
+        "low": "@0.62 E2:1/4 G2:1/4 B2:1/4 E3:1/4 G3:1/4 B3:1/4 E4:1/4 B3:1/4 E2:1/4 G2:1/4 B2:1/4 E3:1/4 G3:1/4 B3:1/4 E4:1/4 B3:1/4 | E2:1/4 G2:1/4 C3:1/4 E3:1/4 G3:1/4 C4:1/4 E4:1/4 C4:1/4 E2:1/4 G2:1/4 C3:1/4 E3:1/4 G3:1/4 C4:1/4 E4:1/4 C4:1/4 | G2+D3+G3:4!",
+        "strings": "@0.68 G3+B3+E4:4 | G3+C4+E4:4 | G3+B3+D4:4",
+        "celli": "@0.68 E2:4 | C3:4 | G2:4",
+        "violins": "@0.65 G5:4 | E5:2 G5:2 | B5:4"
+      }
+    }
+  },
+  "arrangement": [
+    "finding_it",
+    "away",
+    "higher",
+    "landing"
+  ]
+}
