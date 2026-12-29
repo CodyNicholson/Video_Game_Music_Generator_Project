@@ -1125,6 +1125,36 @@ def HornCrack():
     return wide((crack + groan + ring + hiss) * fade, rng, 14.0)
 
 
+@looping
+def WreckHornLoop():
+    """Mission 7: cyclone wind blowing through the Weather Eye's broken brass storm-horn, stuck on D (the first note of Mistral's tune)."""
+    rng = rng_for("wreckhornloop")
+    seconds = 3.0
+    t = clock(seconds)
+    n = len(t)
+    # Exact integer cycles per 3.0 s loop so both tone and vibrato join seamlessly with zero click.
+    f4 = round(293.66 * seconds) / seconds  # D4 (~293.67 Hz)
+    f3 = f4 * 0.5                          # D3 (~146.83 Hz)
+    # Round f3's cycles separately so f3 is also exact integer cycles over 3.0 s.
+    f3 = round(f3 * seconds) / seconds
+    wf = round(0.67 * seconds) / seconds
+    phase4 = TWO_PI * f4 * t + (f4 * 0.004 / wf) * np.sin(TWO_PI * wf * t + 0.4)
+    phase3 = TWO_PI * f3 * t + (f3 * 0.004 / wf) * np.sin(TWO_PI * wf * t + 0.4)
+    # Hollow broken brass horn with natural high-harmonic rolloff (no non-circular filter transient at seam).
+    horn_hi = sum(np.sin(k * phase4) / (k ** 1.45) for k in range(1, 7))
+    horn_lo = sum(np.sin(k * phase3) / (k ** 1.35) for k in range(1, 7))
+    horn_body = horn_hi * 0.65 + horn_lo * 0.72
+    # Gentle cyclone gust swelling the horn across the loop.
+    swell = 0.72 + 0.28 * np.sin(TWO_PI * (1.0 / seconds) * t - 0.8)
+    # Use circular_noise directly (filtering non-circularly breaks loop seams).
+    shimmer = circular_noise(n, rng, 260.0, 1200.0) * 0.14 * swell
+    wind = circular_noise(n, rng, 140.0, 2200.0) * (0.28 + 0.12 * swell)
+    hiss = circular_noise(n, rng, 2200.0, 5200.0) * 0.06
+    core = np.tanh((horn_body * swell + shimmer + wind + hiss) * 0.58)
+    right_core = np.tanh((np.roll(horn_body, n // 40) * swell + np.roll(shimmer, n // 3) + np.roll(wind, n // 3) + np.roll(hiss, n // 5)) * 0.58)
+    return stereo(core, right_core)
+
+
 @effect
 def TownBell():
     """One stroke of a small town's church bell, heard across open sky."""
